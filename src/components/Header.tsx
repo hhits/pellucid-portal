@@ -2,6 +2,8 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
+import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
 
 const Header = () => {
@@ -13,6 +15,15 @@ const Header = () => {
       contactSection.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  const platformServices = [
+    { name: "Vulnerability Management", href: "/vulnerability-management" },
+    { name: "Security Monitoring", href: "/security-monitoring" },
+    { name: "Threat Intelligence", href: "/threat-intelligence" },
+    { name: "Asset Discovery", href: "/asset-discovery" },
+    { name: "Cloud Security", href: "/cloud-security" },
+    { name: "Incident Response", href: "/incident-response" },
+  ];
 
   return (
     <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100 sticky top-0 z-50">
@@ -29,9 +40,29 @@ const Header = () => {
           </div>
           
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="#services" className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide">
-              Platform
-            </a>
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide bg-transparent hover:bg-transparent data-[active]:bg-transparent data-[state=open]:bg-transparent">
+                    Platform
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <div className="grid w-80 gap-3 p-4 bg-white border border-gray-200 rounded-lg shadow-lg">
+                      {platformServices.map((service) => (
+                        <NavigationMenuLink key={service.href} asChild>
+                          <Link
+                            to={service.href}
+                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-gray-100 hover:text-blue-600 focus:bg-gray-100 focus:text-blue-600"
+                          >
+                            <div className="text-sm font-medium leading-none">{service.name}</div>
+                          </Link>
+                        </NavigationMenuLink>
+                      ))}
+                    </div>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
             <a href="#solutions" className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide">
               Solutions
             </a>
@@ -60,7 +91,21 @@ const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden py-6 border-t border-gray-100 bg-white/95 backdrop-blur-sm">
             <nav className="flex flex-col space-y-4">
-              <a href="#services" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Platform</a>
+              <div className="space-y-2">
+                <div className="text-gray-600 font-medium text-sm uppercase tracking-wide">Platform</div>
+                <div className="pl-4 space-y-2">
+                  {platformServices.map((service) => (
+                    <Link
+                      key={service.href}
+                      to={service.href}
+                      className="block text-gray-600 hover:text-blue-600 text-sm"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {service.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
               <a href="#solutions" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Solutions</a>
               <a href="#about" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Resources</a>
               <a href="#contact" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Contact</a>
