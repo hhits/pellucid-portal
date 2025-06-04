@@ -8,24 +8,36 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="bg-white shadow-sm border-b">
+    <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100 sticky top-0 z-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center space-x-3">
+        <div className="flex justify-between items-center h-20">
+          <div className="flex items-center space-x-4">
             <Logo size="md" />
-            <span className="text-xl font-bold text-gray-900">InfraWatch</span>
+            <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              InfraWatch
+            </span>
           </div>
           
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="#services" className="text-gray-700 hover:text-blue-600 transition-colors">Services</a>
-            <a href="#solutions" className="text-gray-700 hover:text-blue-600 transition-colors">Solutions</a>
-            <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">About</a>
-            <a href="#contact" className="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
-            <Button className="bg-blue-600 hover:bg-blue-700">Get Started</Button>
+            <a href="#services" className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide">
+              Platform
+            </a>
+            <a href="#solutions" className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide">
+              Solutions
+            </a>
+            <a href="#about" className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide">
+              Resources
+            </a>
+            <a href="#contact" className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide">
+              Contact
+            </a>
+            <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-2.5 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200">
+              Get Demo
+            </Button>
           </nav>
 
           <button 
-            className="md:hidden"
+            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -33,13 +45,15 @@ const Header = () => {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t">
+          <div className="md:hidden py-6 border-t border-gray-100 bg-white/95 backdrop-blur-sm">
             <nav className="flex flex-col space-y-4">
-              <a href="#services" className="text-gray-700 hover:text-blue-600">Services</a>
-              <a href="#solutions" className="text-gray-700 hover:text-blue-600">Solutions</a>
-              <a href="#about" className="text-gray-700 hover:text-blue-600">About</a>
-              <a href="#contact" className="text-gray-700 hover:text-blue-600">Contact</a>
-              <Button className="bg-blue-600 hover:bg-blue-700 w-full">Get Started</Button>
+              <a href="#services" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Platform</a>
+              <a href="#solutions" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Solutions</a>
+              <a href="#about" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Resources</a>
+              <a href="#contact" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Contact</a>
+              <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white w-full mt-4 py-2.5 rounded-lg font-semibold">
+                Get Demo
+              </Button>
             </nav>
           </div>
         )}

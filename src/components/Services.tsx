@@ -1,83 +1,97 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Scan, Activity, AlertTriangle, Database, Cloud, Lock } from "lucide-react";
+import { Scan, Activity, AlertTriangle, Database, Cloud, Lock, ArrowRight } from "lucide-react";
 
 const Services = () => {
   const services = [
     {
       icon: Scan,
-      title: "Vulnerability Assessment",
-      description: "Comprehensive scanning and assessment of your infrastructure to identify security vulnerabilities and compliance gaps.",
-      features: ["Automated scanning", "Risk prioritization", "Compliance reporting"]
+      title: "Vulnerability Management",
+      description: "Continuous vulnerability assessment with prioritized remediation guidance and compliance reporting.",
+      features: ["Automated scanning", "Risk prioritization", "Compliance reporting"],
+      gradient: "from-blue-500 to-blue-600"
     },
     {
       icon: Activity,
-      title: "Continuous Monitoring",
-      description: "Real-time monitoring of your infrastructure with advanced analytics and threat detection capabilities.",
-      features: ["24/7 monitoring", "Real-time alerts", "Performance metrics"]
+      title: "Security Monitoring",
+      description: "Real-time threat detection with advanced analytics and machine learning-powered insights.",
+      features: ["24/7 monitoring", "Real-time alerts", "ML-powered detection"],
+      gradient: "from-indigo-500 to-indigo-600"
     },
     {
       icon: AlertTriangle,
       title: "Threat Intelligence",
-      description: "Advanced threat intelligence and analysis to stay ahead of emerging security threats and attack vectors.",
-      features: ["Global threat feeds", "Custom intelligence", "Risk analysis"]
+      description: "Global threat intelligence feeds with custom analysis tailored to your infrastructure.",
+      features: ["Global threat feeds", "Custom intelligence", "Predictive analysis"],
+      gradient: "from-purple-500 to-purple-600"
     },
     {
       icon: Database,
-      title: "Asset Management",
-      description: "Complete visibility and management of all your digital assets across hybrid and multi-cloud environments.",
-      features: ["Asset discovery", "Inventory management", "Lifecycle tracking"]
+      title: "Asset Discovery",
+      description: "Complete visibility across hybrid and multi-cloud environments with automated asset tracking.",
+      features: ["Auto-discovery", "Asset inventory", "Lifecycle management"],
+      gradient: "from-emerald-500 to-emerald-600"
     },
     {
       icon: Cloud,
       title: "Cloud Security",
-      description: "Specialized security solutions for cloud infrastructure including AWS, Azure, and Google Cloud platforms.",
-      features: ["Multi-cloud support", "Configuration monitoring", "Compliance automation"]
+      description: "Multi-cloud security posture management with configuration monitoring and compliance automation.",
+      features: ["Multi-cloud support", "CSPM", "DevSecOps integration"],
+      gradient: "from-cyan-500 to-cyan-600"
     },
     {
       icon: Lock,
       title: "Incident Response",
-      description: "Rapid incident response and forensic analysis to minimize impact and prevent future security breaches.",
-      features: ["24/7 response team", "Forensic analysis", "Recovery planning"]
+      description: "Automated incident response with forensic analysis and guided remediation workflows.",
+      features: ["Automated response", "Digital forensics", "Playbook automation"],
+      gradient: "from-rose-500 to-rose-600"
     }
   ];
 
   return (
-    <section id="services" className="py-20 bg-white">
+    <section id="services" className="py-24 bg-gray-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Comprehensive Security Services
+        <div className="text-center mb-20">
+          <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-6">
+            <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+            Platform Capabilities
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            Comprehensive Security Platform
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Protect your infrastructure with our suite of advanced cybersecurity solutions
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Integrated security solutions designed for modern enterprise infrastructure.
+            Protect, monitor, and respond with confidence.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow border-gray-200">
-              <CardHeader>
-                <div className="bg-blue-50 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                  <service.icon className="h-6 w-6 text-blue-600" />
+            <Card key={index} className="group hover:shadow-2xl transition-all duration-300 border-0 bg-white/80 backdrop-blur-sm hover:-translate-y-2">
+              <CardHeader className="pb-4">
+                <div className={`bg-gradient-to-br ${service.gradient} w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                  <service.icon className="h-8 w-8 text-white" />
                 </div>
-                <CardTitle className="text-xl">{service.title}</CardTitle>
-                <CardDescription className="text-gray-600">
+                <CardTitle className="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+                  {service.title}
+                </CardTitle>
+                <CardDescription className="text-gray-600 leading-relaxed">
                   {service.description}
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-2 mb-6">
+                <ul className="space-y-3 mb-8">
                   {service.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-center text-sm text-gray-600">
-                      <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
-                      {feature}
+                      <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
+                      <span className="font-medium">{feature}</span>
                     </li>
                   ))}
                 </ul>
-                <Button variant="outline" className="w-full">
+                <Button variant="outline" className="w-full group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-all duration-300">
                   Learn More
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </CardContent>
             </Card>
