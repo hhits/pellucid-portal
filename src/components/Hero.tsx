@@ -1,50 +1,53 @@
-
 import { Button } from "@/components/ui/button";
-import { Shield, Eye, Zap } from "lucide-react";
+import { Shield, Eye, AlertTriangle, Lock } from "lucide-react";
+import Logo from "@/components/Logo";
 
 const Hero = () => {
   return (
     <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-            Secure Your Infrastructure with 
-            <span className="text-blue-600"> Advanced Monitoring</span>
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Comprehensive vulnerability management and real-time infrastructure monitoring 
-            to protect your digital assets from emerging threats.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-3">
-              Start Free Trial
-            </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8 py-3">
-              Request Demo
-            </Button>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div className="flex items-center space-x-3 mb-6">
+              <Logo size="lg" />
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
+                InfraWatch
+              </h1>
+            </div>
+            
+            <p className="text-2xl text-gray-700 mb-8">
+              Protecting Your Digital Infrastructure with Advanced Security Solutions
+            </p>
+            <p className="text-gray-600 leading-relaxed mb-8">
+              We offer comprehensive security services to safeguard your business from cyber threats.
+              Our expert team provides 24/7 monitoring, rapid incident response, and tailored security solutions.
+            </p>
+            <div className="flex space-x-4">
+              <Button className="bg-blue-600 hover:bg-blue-700">Get Started</Button>
+              <Button variant="outline">Learn More</Button>
+            </div>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-            <div className="text-center">
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Shield className="h-8 w-8 text-blue-600" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Advanced Protection</h3>
-              <p className="text-gray-600">Multi-layered security approach</p>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-lg shadow-md">
+              <Shield className="h-10 w-10 text-blue-600 mb-3" />
+              <h3 className="font-semibold text-gray-900">Threat Detection</h3>
+              <p className="text-gray-600 text-sm text-center">Advanced threat intelligence for real-time detection.</p>
             </div>
-            <div className="text-center">
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Eye className="h-8 w-8 text-blue-600" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Real-time Monitoring</h3>
-              <p className="text-gray-600">24/7 infrastructure surveillance</p>
+            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-lg shadow-md">
+              <Eye className="h-10 w-10 text-blue-600 mb-3" />
+              <h3 className="font-semibold text-gray-900">24/7 Monitoring</h3>
+              <p className="text-gray-600 text-sm text-center">Continuous monitoring to identify and respond to incidents.</p>
             </div>
-            <div className="text-center">
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Zap className="h-8 w-8 text-blue-600" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Rapid Response</h3>
-              <p className="text-gray-600">Instant threat detection and alerts</p>
+            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-lg shadow-md">
+              <AlertTriangle className="h-10 w-10 text-blue-600 mb-3" />
+              <h3 className="font-semibold text-gray-900">Incident Response</h3>
+              <p className="text-gray-600 text-sm text-center">Rapid response to security incidents to minimize impact.</p>
+            </div>
+            <div className="flex flex-col items-center justify-center p-6 bg-white rounded-lg shadow-md">
+              <Lock className="h-10 w-10 text-blue-600 mb-3" />
+              <h3 className="font-semibold text-gray-900">Data Protection</h3>
+              <p className="text-gray-600 text-sm text-center">Protecting sensitive data with encryption and access controls.</p>
             </div>
           </div>
         </div>
