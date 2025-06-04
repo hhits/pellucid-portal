@@ -2,6 +2,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Scan, Activity, AlertTriangle, Database, Cloud, Lock, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Services = () => {
   const services = [
@@ -10,42 +11,48 @@ const Services = () => {
       title: "Vulnerability Management",
       description: "Continuous vulnerability assessment with prioritized remediation guidance and compliance reporting.",
       features: ["Automated scanning", "Risk prioritization", "Compliance reporting"],
-      gradient: "from-blue-500 to-blue-600"
+      gradient: "from-blue-500 to-blue-600",
+      path: "/vulnerability-management"
     },
     {
       icon: Activity,
       title: "Security Monitoring",
       description: "Real-time threat detection with advanced analytics and machine learning-powered insights.",
       features: ["24/7 monitoring", "Real-time alerts", "ML-powered detection"],
-      gradient: "from-indigo-500 to-indigo-600"
+      gradient: "from-indigo-500 to-indigo-600",
+      path: "/security-monitoring"
     },
     {
       icon: AlertTriangle,
       title: "Threat Intelligence",
       description: "Global threat intelligence feeds with custom analysis tailored to your infrastructure.",
       features: ["Global threat feeds", "Custom intelligence", "Predictive analysis"],
-      gradient: "from-purple-500 to-purple-600"
+      gradient: "from-purple-500 to-purple-600",
+      path: "/threat-intelligence"
     },
     {
       icon: Database,
       title: "Asset Discovery",
       description: "Complete visibility across hybrid and multi-cloud environments with automated asset tracking.",
       features: ["Auto-discovery", "Asset inventory", "Lifecycle management"],
-      gradient: "from-emerald-500 to-emerald-600"
+      gradient: "from-emerald-500 to-emerald-600",
+      path: "/asset-discovery"
     },
     {
       icon: Cloud,
       title: "Cloud Security",
       description: "Multi-cloud security posture management with configuration monitoring and compliance automation.",
       features: ["Multi-cloud support", "CSPM", "DevSecOps integration"],
-      gradient: "from-cyan-500 to-cyan-600"
+      gradient: "from-cyan-500 to-cyan-600",
+      path: "/cloud-security"
     },
     {
       icon: Lock,
       title: "Incident Response",
       description: "Automated incident response with forensic analysis and guided remediation workflows.",
       features: ["Automated response", "Digital forensics", "Playbook automation"],
-      gradient: "from-rose-500 to-rose-600"
+      gradient: "from-rose-500 to-rose-600",
+      path: "/incident-response"
     }
   ];
 
@@ -73,9 +80,11 @@ const Services = () => {
                 <div className={`bg-gradient-to-br ${service.gradient} w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <service.icon className="h-8 w-8 text-white" />
                 </div>
-                <CardTitle className="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
-                  {service.title}
-                </CardTitle>
+                <Link to={service.path}>
+                  <CardTitle className="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors cursor-pointer">
+                    {service.title}
+                  </CardTitle>
+                </Link>
                 <CardDescription className="text-gray-600 leading-relaxed">
                   {service.description}
                 </CardDescription>
@@ -89,10 +98,12 @@ const Services = () => {
                     </li>
                   ))}
                 </ul>
-                <Button variant="outline" className="w-full group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-all duration-300">
-                  Learn More
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                <Link to={service.path}>
+                  <Button variant="outline" className="w-full group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-all duration-300">
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           ))}
