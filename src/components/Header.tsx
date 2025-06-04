@@ -13,9 +13,12 @@ const Header = () => {
         <div className="flex justify-between items-center h-20">
           <div className="flex items-center space-x-4">
             <Logo size="md" />
-            <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              InfraWatch
-            </span>
+            <div>
+              <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                InfraWatch
+              </span>
+              <div className="text-xs text-gray-500 -mt-1">by H&H IT Solutions</div>
+            </div>
           </div>
           
           <nav className="hidden md:flex items-center space-x-8">

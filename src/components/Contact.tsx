@@ -14,7 +14,7 @@ const Contact = () => {
             Get in Touch
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Ready to secure your infrastructure? Contact our security experts today
+            Ready to secure your infrastructure? Contact our security experts at H&H IT Solutions today
           </p>
         </div>
 
@@ -44,7 +44,8 @@ const Contact = () => {
 
           <div className="space-y-8">
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">Contact Information</h3>
+              <p className="text-gray-600 mb-6">Managed by H&H IT Solutions</p>
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
                   <div className="bg-blue-100 p-3 rounded-lg">
@@ -84,7 +85,7 @@ const Contact = () => {
             <div className="bg-blue-50 p-6 rounded-lg">
               <h4 className="font-semibold text-gray-900 mb-2">Emergency Support</h4>
               <p className="text-gray-600 mb-4">
-                Need immediate assistance with a security incident? Our emergency response team is available 24/7.
+                Need immediate assistance with a security incident? Our emergency response team at H&H IT Solutions is available 24/7.
               </p>
               <Button variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white">
                 Emergency Contact
