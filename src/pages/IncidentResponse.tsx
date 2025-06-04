@@ -1,4 +1,3 @@
-
 import { ArrowLeft, Lock, Zap, FileSearch, Workflow } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,6 +6,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 const IncidentResponse = () => {
+  const handleGetStarted = () => {
+    // Navigate to home page and scroll to contact section
+    window.location.href = "/#contact";
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
@@ -91,7 +95,10 @@ const IncidentResponse = () => {
           </div>
 
           <div className="text-center">
-            <Button className="bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white px-8 py-3 rounded-xl font-semibold">
+            <Button 
+              onClick={handleGetStarted}
+              className="bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white px-8 py-3 rounded-xl font-semibold"
+            >
               Enhance Incident Response
             </Button>
           </div>

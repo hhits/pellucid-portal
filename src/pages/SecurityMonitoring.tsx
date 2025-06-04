@@ -1,4 +1,3 @@
-
 import { ArrowLeft, Activity, Eye, Brain, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,6 +6,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 const SecurityMonitoring = () => {
+  const handleGetStarted = () => {
+    // Navigate to home page and scroll to contact section
+    window.location.href = "/#contact";
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
@@ -91,7 +95,10 @@ const SecurityMonitoring = () => {
           </div>
 
           <div className="text-center">
-            <Button className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-8 py-3 rounded-xl font-semibold">
+            <Button 
+              onClick={handleGetStarted}
+              className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-8 py-3 rounded-xl font-semibold"
+            >
               Start Security Monitoring
             </Button>
           </div>
