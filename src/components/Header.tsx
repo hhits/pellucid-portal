@@ -1,19 +1,27 @@
-
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Logo from "@/components/Logo";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   const handleGetDemo = () => {
     const contactSection = document.getElementById('contact');
     if (contactSection) {
       contactSection.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handlePlatformNavigation = (href: string) => {
+    navigate(href);
+    // Scroll to top after navigation
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 100);
   };
 
   const platformServices = [
@@ -49,14 +57,13 @@ const Header = () => {
                   <NavigationMenuContent>
                     <div className="grid w-80 gap-3 p-4 bg-white border border-gray-200 rounded-lg shadow-lg">
                       {platformServices.map((service) => (
-                        <NavigationMenuLink key={service.href} asChild>
-                          <Link
-                            to={service.href}
-                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-gray-100 hover:text-blue-600 focus:bg-gray-100 focus:text-blue-600"
-                          >
-                            <div className="text-sm font-medium leading-none">{service.name}</div>
-                          </Link>
-                        </NavigationMenuLink>
+                        <button
+                          key={service.href}
+                          onClick={() => handlePlatformNavigation(service.href)}
+                          className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-gray-100 hover:text-blue-600 focus:bg-gray-100 focus:text-blue-600 text-left w-full"
+                        >
+                          <div className="text-sm font-medium leading-none">{service.name}</div>
+                        </button>
                       ))}
                     </div>
                   </NavigationMenuContent>
@@ -95,14 +102,16 @@ const Header = () => {
                 <div className="text-gray-600 font-medium text-sm uppercase tracking-wide">Platform</div>
                 <div className="pl-4 space-y-2">
                   {platformServices.map((service) => (
-                    <Link
+                    <button
                       key={service.href}
-                      to={service.href}
-                      className="block text-gray-600 hover:text-blue-600 text-sm"
-                      onClick={() => setIsMenuOpen(false)}
+                      onClick={() => {
+                        handlePlatformNavigation(service.href);
+                        setIsMenuOpen(false);
+                      }}
+                      className="block text-gray-600 hover:text-blue-600 text-sm text-left w-full"
                     >
                       {service.name}
-                    </Link>
+                    </button>
                   ))}
                 </div>
               </div>
