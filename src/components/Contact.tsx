@@ -63,8 +63,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Phone</h4>
-                    <p className="text-gray-600">+1 (555) 123-4567</p>
-                    <p className="text-gray-600">24/7 Emergency: +1 (555) 987-6543</p>
+                    <p className="text-gray-600">+1 (650) 713-8630</p>
+                    <p className="text-gray-600">24/7 Emergency: +1 (650) 713-8630</p>
                   </div>
                 </div>
 
@@ -74,8 +74,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Address</h4>
-                    <p className="text-gray-600">123 Security Boulevard</p>
-                    <p className="text-gray-600">Cyber City, CC 12345</p>
+                    <p className="text-gray-600">17350 State Hwy 249, Ste 220 #26322</p>
+                    <p className="text-gray-600">Houston, Texas 77064</p>
                   </div>
                 </div>
               </div>
