@@ -7,6 +7,13 @@ import Logo from "@/components/Logo";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const handleGetDemo = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100 sticky top-0 z-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,7 +41,10 @@ const Header = () => {
             <a href="#contact" className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide">
               Contact
             </a>
-            <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-2.5 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200">
+            <Button 
+              onClick={handleGetDemo}
+              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-2.5 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+            >
               Get Demo
             </Button>
           </nav>
@@ -54,7 +64,10 @@ const Header = () => {
               <a href="#solutions" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Solutions</a>
               <a href="#about" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Resources</a>
               <a href="#contact" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Contact</a>
-              <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white w-full mt-4 py-2.5 rounded-lg font-semibold">
+              <Button 
+                onClick={handleGetDemo}
+                className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white w-full mt-4 py-2.5 rounded-lg font-semibold"
+              >
                 Get Demo
               </Button>
             </nav>
