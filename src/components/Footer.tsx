@@ -1,4 +1,3 @@
-
 import { Shield, Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
@@ -21,11 +20,11 @@ const Footer = () => {
               </div>
               <div className="flex items-center space-x-2 text-sm text-gray-400">
                 <Phone className="h-4 w-4" />
-                <span>+1 (555) 123-4567</span>
+                <span>+1 (650) 713-8630</span>
               </div>
               <div className="flex items-center space-x-2 text-sm text-gray-400">
                 <MapPin className="h-4 w-4" />
-                <span>123 Security Boulevard, Cyber City</span>
+                <span>17350 State Hwy 249, Ste 220 #26322, Houston, Texas 77064</span>
               </div>
             </div>
           </div>
