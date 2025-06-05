@@ -23,8 +23,8 @@ const Logo = ({ className = "", size = 'md' }: LogoProps) => {
         className="w-full h-full"
       >
         <defs>
-          <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#2563EB" />
+          <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#1E40AF" />
             <stop offset="50%" stopColor="#3B82F6" />
             <stop offset="100%" stopColor="#1D4ED8" />
           </linearGradient>
@@ -32,46 +32,79 @@ const Logo = ({ className = "", size = 'md' }: LogoProps) => {
             <stop offset="0%" stopColor="#06B6D4" />
             <stop offset="100%" stopColor="#0891B2" />
           </linearGradient>
+          <radialGradient id="glowGradient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#1E40AF" stopOpacity="0.2" />
+          </radialGradient>
         </defs>
         
-        {/* Modern geometric shield */}
+        {/* Outer glow effect */}
+        <circle cx="50" cy="50" r="48" fill="url(#glowGradient)" opacity="0.3" />
+        
+        {/* Main shield body */}
         <path
-          d="M50 10 L75 20 L75 45 C75 60 62.5 70 50 75 C37.5 70 25 60 25 45 L25 20 Z"
-          fill="url(#logoGradient)"
-          stroke="none"
+          d="M50 8 L78 18 L78 45 C78 62 65 75 50 82 C35 75 22 62 22 45 L22 18 Z"
+          fill="url(#shieldGradient)"
+          stroke="#1E40AF"
+          strokeWidth="1"
         />
         
-        {/* Inner geometric pattern */}
-        <g>
-          {/* Central hexagon */}
-          <path
-            d="M50 25 L60 30 L60 40 L50 45 L40 40 L40 30 Z"
-            fill="white"
-            fillOpacity="0.9"
-          />
-          
-          {/* Network nodes */}
-          <circle cx="35" cy="35" r="2.5" fill="url(#accentGradient)" />
-          <circle cx="65" cy="35" r="2.5" fill="url(#accentGradient)" />
-          <circle cx="35" cy="55" r="2.5" fill="url(#accentGradient)" />
-          <circle cx="65" cy="55" r="2.5" fill="url(#accentGradient)" />
-          
-          {/* Connection lines */}
-          <line x1="37.5" y1="35" x2="42" y2="32" stroke="white" strokeWidth="1.5" strokeOpacity="0.8" />
-          <line x1="62.5" y1="35" x2="58" y2="32" stroke="white" strokeWidth="1.5" strokeOpacity="0.8" />
-          <line x1="37.5" y1="55" x2="42" y2="42" stroke="white" strokeWidth="1.5" strokeOpacity="0.8" />
-          <line x1="62.5" y1="55" x2="58" y2="42" stroke="white" strokeWidth="1.5" strokeOpacity="0.8" />
-          
-          {/* Central monitoring dot */}
-          <circle cx="50" cy="37.5" r="3" fill="url(#accentGradient)" />
-          
-          {/* Security lock at bottom */}
-          <rect x="46" y="52" width="8" height="6" rx="1" fill="white" fillOpacity="0.9" />
-          <path d="M47 52 C47 49.5 48.3 48 50 48 C51.7 48 53 49.5 53 52" stroke="white" strokeWidth="1.5" fill="none" strokeOpacity="0.9" />
+        {/* Network connection lines radiating from center */}
+        <g stroke="#06B6D4" strokeWidth="1.5" opacity="0.7">
+          <line x1="50" y1="45" x2="35" y2="30" />
+          <line x1="50" y1="45" x2="65" y2="30" />
+          <line x1="50" y1="45" x2="30" y2="50" />
+          <line x1="50" y1="45" x2="70" y2="50" />
+          <line x1="50" y1="45" x2="35" y2="65" />
+          <line x1="50" y1="45" x2="65" y2="65" />
         </g>
         
-        {/* Subtle outer glow effect */}
-        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logoGradient)" strokeWidth="0.5" strokeOpacity="0.3" />
+        {/* Network nodes */}
+        <circle cx="35" cy="30" r="3" fill="url(#accentGradient)" />
+        <circle cx="65" cy="30" r="3" fill="url(#accentGradient)" />
+        <circle cx="30" cy="50" r="2.5" fill="url(#accentGradient)" />
+        <circle cx="70" cy="50" r="2.5" fill="url(#accentGradient)" />
+        <circle cx="35" cy="65" r="2.5" fill="url(#accentGradient)" />
+        <circle cx="65" cy="65" r="2.5" fill="url(#accentGradient)" />
+        
+        {/* Central security hub */}
+        <circle cx="50" cy="45" r="8" fill="white" fillOpacity="0.9" />
+        <circle cx="50" cy="45" r="6" fill="url(#accentGradient)" />
+        
+        {/* Lock symbol in center */}
+        <g fill="white">
+          <rect x="47" y="43" width="6" height="4" rx="0.5" />
+          <path d="M48 43 C48 41.5 48.9 40.5 50 40.5 C51.1 40.5 52 41.5 52 43" 
+                stroke="white" strokeWidth="1" fill="none" />
+        </g>
+        
+        {/* Digital circuit pattern on shield */}
+        <g stroke="white" strokeWidth="0.8" opacity="0.4" fill="none">
+          <path d="M30 25 L35 25 L35 30" />
+          <path d="M65 25 L70 25 L70 30" />
+          <path d="M25 55 L30 55 L30 60" />
+          <path d="M70 55 L75 55 L75 60" />
+          <rect x="32" y="23" width="2" height="2" fill="white" opacity="0.6" />
+          <rect x="66" y="23" width="2" height="2" fill="white" opacity="0.6" />
+          <rect x="27" y="58" width="2" height="2" fill="white" opacity="0.6" />
+          <rect x="71" y="58" width="2" height="2" fill="white" opacity="0.6" />
+        </g>
+        
+        {/* Subtle inner shield outline */}
+        <path
+          d="M50 15 L72 23 L72 43 C72 57 62 67 50 73 C38 67 28 57 28 43 L28 23 Z"
+          fill="none"
+          stroke="white"
+          strokeWidth="0.5"
+          opacity="0.3"
+        />
+        
+        {/* Security scanning lines */}
+        <g stroke="url(#accentGradient)" strokeWidth="1" opacity="0.5">
+          <line x1="40" y1="25" x2="60" y2="25" strokeDasharray="2,2" />
+          <line x1="38" y1="35" x2="62" y2="35" strokeDasharray="2,2" />
+          <line x1="40" y1="55" x2="60" y2="55" strokeDasharray="2,2" />
+        </g>
       </svg>
     </div>
   );
