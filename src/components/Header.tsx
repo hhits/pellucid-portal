@@ -1,4 +1,3 @@
-
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -35,12 +34,12 @@ const Header = () => {
 
   const handleResourcesClick = () => {
     if (location.pathname === '/') {
-      const aboutSection = document.getElementById('about');
-      if (aboutSection) {
-        aboutSection.scrollIntoView({ behavior: 'smooth' });
+      const servicesSection = document.getElementById('services');
+      if (servicesSection) {
+        servicesSection.scrollIntoView({ behavior: 'smooth' });
       }
     } else {
-      navigate('/#about');
+      navigate('/#services');
     }
   };
 
