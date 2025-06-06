@@ -1,23 +1,63 @@
+
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import Logo from "@/components/Logo";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleGetDemo = () => {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
+    if (location.pathname === '/') {
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate('/#contact');
+    }
+  };
+
+  const handleSolutionsClick = () => {
+    if (location.pathname === '/') {
+      const solutionsSection = document.getElementById('solutions');
+      if (solutionsSection) {
+        solutionsSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate('/#solutions');
+    }
+  };
+
+  const handleResourcesClick = () => {
+    if (location.pathname === '/') {
+      const aboutSection = document.getElementById('about');
+      if (aboutSection) {
+        aboutSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate('/#about');
+    }
+  };
+
+  const handleContactClick = () => {
+    if (location.pathname === '/') {
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate('/#contact');
     }
   };
 
   const handlePlatformNavigation = (href: string) => {
     navigate(href);
+    setIsMenuOpen(false);
     // Scroll to top after navigation
     setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -37,7 +77,7 @@ const Header = () => {
     <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100 sticky top-0 z-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          <div className="flex items-center space-x-4">
+          <Link to="/" className="flex items-center space-x-4">
             <Logo size="md" />
             <div>
               <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
@@ -45,7 +85,7 @@ const Header = () => {
               </span>
               <div className="text-xs text-gray-500 -mt-1">by H&H IT Solutions</div>
             </div>
-          </div>
+          </Link>
           
           <nav className="hidden md:flex items-center space-x-8">
             <NavigationMenu>
@@ -70,15 +110,24 @@ const Header = () => {
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
-            <a href="#solutions" className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide">
+            <button 
+              onClick={handleSolutionsClick}
+              className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide"
+            >
               Solutions
-            </a>
-            <a href="#about" className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide">
+            </button>
+            <button 
+              onClick={handleResourcesClick}
+              className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide"
+            >
               Resources
-            </a>
-            <a href="#contact" className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide">
+            </button>
+            <button 
+              onClick={handleContactClick}
+              className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide"
+            >
               Contact
-            </a>
+            </button>
             <Button 
               onClick={handleGetDemo}
               className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-2.5 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
@@ -104,10 +153,7 @@ const Header = () => {
                   {platformServices.map((service) => (
                     <button
                       key={service.href}
-                      onClick={() => {
-                        handlePlatformNavigation(service.href);
-                        setIsMenuOpen(false);
-                      }}
+                      onClick={() => handlePlatformNavigation(service.href)}
                       className="block text-gray-600 hover:text-blue-600 text-sm text-left w-full"
                     >
                       {service.name}
@@ -115,11 +161,38 @@ const Header = () => {
                   ))}
                 </div>
               </div>
-              <a href="#solutions" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Solutions</a>
-              <a href="#about" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Resources</a>
-              <a href="#contact" className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide">Contact</a>
+              <button 
+                onClick={() => {
+                  handleSolutionsClick();
+                  setIsMenuOpen(false);
+                }}
+                className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide text-left"
+              >
+                Solutions
+              </button>
+              <button 
+                onClick={() => {
+                  handleResourcesClick();
+                  setIsMenuOpen(false);
+                }}
+                className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide text-left"
+              >
+                Resources
+              </button>
+              <button 
+                onClick={() => {
+                  handleContactClick();
+                  setIsMenuOpen(false);
+                }}
+                className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide text-left"
+              >
+                Contact
+              </button>
               <Button 
-                onClick={handleGetDemo}
+                onClick={() => {
+                  handleGetDemo();
+                  setIsMenuOpen(false);
+                }}
                 className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white w-full mt-4 py-2.5 rounded-lg font-semibold"
               >
                 Get Demo
