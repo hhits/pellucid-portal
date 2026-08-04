@@ -15,6 +15,10 @@ import { useState, useEffect } from "react";
 
 const Index = () => {
   const [sectionsVisible, setSectionsVisible] = useState({
+    pitch: false,
+    momentum: false,
+    why: false,
+    trust: false,
     services: false,
     solutions: false,
     contact: false
@@ -39,7 +43,7 @@ const Index = () => {
     }, observerOptions);
 
     // Observe sections with IDs
-    const sectionsToObserve = ['services', 'solutions', 'contact'];
+    const sectionsToObserve = ['pitch', 'momentum', 'why', 'trust', 'services', 'solutions', 'contact'];
     sectionsToObserve.forEach(sectionId => {
       const element = document.getElementById(sectionId);
       if (element) {
@@ -55,12 +59,20 @@ const Index = () => {
       <SEO />
       <Header />
       <Hero />
-      <PitchDeck />
-      <StartupMomentum />
-      <WhyChooseInfraWatch />
-      <FounderTrust />
+      <section id="pitch" className={`transition-all duration-1000 ${sectionsVisible.pitch ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <PitchDeck />
+      </section>
+      <section id="momentum" className={`transition-all duration-1000 delay-200 ${sectionsVisible.momentum ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <StartupMomentum />
+      </section>
+      <section id="why" className={`transition-all duration-1000 delay-400 ${sectionsVisible.why ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <WhyChooseInfraWatch />
+      </section>
+      <section id="trust" className={`transition-all duration-1000 delay-500 ${sectionsVisible.trust ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <FounderTrust />
+      </section>
       <Stats />
-      
+
       <div 
         id="services" 
         className={`transition-all duration-1000 ${sectionsVisible.services ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}

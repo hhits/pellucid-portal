@@ -52,6 +52,10 @@ export type NavLink = {
 };
 
 export const sectionLinks = [
+  { label: "Pitch", id: "pitch" },
+  { label: "Momentum", id: "momentum" },
+  { label: "Why InfraWatch", id: "why" },
+  { label: "Trust", id: "trust" },
   { label: "Solutions", id: "solutions" },
   { label: "Resources", id: "services" },
   { label: "Contact", id: "contact" },
