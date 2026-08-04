@@ -22,10 +22,10 @@ const Hero = () => {
   return (
     <section className="relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white overflow-hidden">
       {/* Animated Background Pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px] animate-pulse"></div>
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px] animate-pulse"></div>
       
       {/* Floating particles */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-20 left-20 w-2 h-2 bg-blue-400 rounded-full animate-bounce delay-1000"></div>
         <div className="absolute top-40 right-32 w-3 h-3 bg-indigo-400 rounded-full animate-bounce delay-2000"></div>
         <div className="absolute bottom-32 left-1/4 w-2 h-2 bg-cyan-400 rounded-full animate-bounce delay-500"></div>
