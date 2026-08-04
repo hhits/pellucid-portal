@@ -11,9 +11,9 @@ interface SEOProps {
 }
 
 const SEO: React.FC<SEOProps> = ({
-  title = "InfraWatch - Advanced Cybersecurity Platform | Infrastructure Protection & Monitoring",
-  description = "Professional AI-powered cybersecurity solutions for infrastructure protection, vulnerability management, real-time monitoring, and threat intelligence.",
-  keywords = "cybersecurity, infrastructure security, vulnerability management, threat detection, security monitoring",
+  title = "InfraWatch | Startup Cybersecurity, Infrastructure Protection, and Investor-ready Security",
+  description = "InfraWatch provides investor-ready cybersecurity for startups and SMBs with rapid deployment, continuous monitoring, threat detection, and compliance-ready risk intelligence.",
+  keywords = "startup cybersecurity, SMB security, investor-ready security, infrastructure protection, threat intelligence, compliance automation, security monitoring",
   image = "https://infrawatch.it.com/og-image.png",
   url = "https://infrawatch.it.com/",
   type = "website"

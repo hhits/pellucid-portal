@@ -1,6 +1,10 @@
 
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import PitchDeck from "@/components/PitchDeck";
+import StartupMomentum from "@/components/StartupMomentum";
+import WhyChooseInfraWatch from "@/components/WhyChooseInfraWatch";
+import FounderTrust from "@/components/FounderTrust";
 import Services from "@/components/Services";
 import Stats from "@/components/Stats";
 import Solutions from "@/components/Solutions";
@@ -51,6 +55,10 @@ const Index = () => {
       <SEO />
       <Header />
       <Hero />
+      <PitchDeck />
+      <StartupMomentum />
+      <WhyChooseInfraWatch />
+      <FounderTrust />
       <Stats />
       
       <div 

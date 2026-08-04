@@ -16,12 +16,11 @@ const Hero = () => {
   };
 
   const handleWatchDemo = () => {
-    // Demo functionality can be added later
     console.log("Watch demo clicked");
   };
 
   return (
-    <section className="relative bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 py-24 overflow-hidden">
+    <section className="relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white overflow-hidden">
       {/* Animated Background Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px] animate-pulse"></div>
       
@@ -36,56 +35,43 @@ const Hero = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className={`space-y-8 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            <div className="flex items-center space-x-3 animate-fade-in">
-              <div className="bg-blue-100 p-3 rounded-xl transform hover:scale-110 transition-transform duration-300">
-                <Logo size="md" />
-              </div>
-              <div>
-                <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent leading-tight">
-                  InfraWatch
-                </h1>
-                <div className="text-blue-600 font-semibold text-sm uppercase tracking-wider mt-1">
-                  Cybersecurity Platform
-                </div>
-              </div>
+            <div className="inline-flex items-center gap-4 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-200 backdrop-blur-sm shadow-sm shadow-slate-950/20">
+              <Logo size="sm" />
+              <span>Startup-grade cybersecurity for founders and growth teams</span>
             </div>
-            
-            <h2 className={`text-4xl md:text-5xl font-bold text-gray-900 leading-tight transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-              Secure Your Digital 
-              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"> Infrastructure</span>
-            </h2>
-            
-            <p className={`text-xl text-gray-600 leading-relaxed max-w-xl transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-              Advanced threat detection, continuous monitoring, and comprehensive security solutions 
-              for modern enterprises. Protect what matters most with AI-powered cybersecurity.
+
+            <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-white">
+              Launch your business with security that investors can trust.
+            </h1>
+
+            <p className="text-xl text-slate-300 leading-relaxed max-w-xl">
+              InfraWatch delivers high-impact infrastructure security, fast deployment, and pitch-ready risk intelligence for small businesses and startups.
             </p>
 
             <div className={`flex flex-col sm:flex-row gap-4 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
               <Button 
                 onClick={handleStartTrial}
-                className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-4 text-lg rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-200 group transform hover:scale-105"
+                className="bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white px-8 py-4 text-lg rounded-full font-semibold shadow-xl shadow-slate-950/30 transition-all duration-200"
               >
-                Start Free Trial
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                Book a Security Review
+                <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
               <Button 
                 onClick={handleWatchDemo}
                 variant="outline" 
-                className="border-2 border-gray-300 hover:border-blue-600 text-gray-700 hover:text-blue-600 px-8 py-4 text-lg rounded-xl font-semibold transition-all duration-200 group hover:shadow-lg"
+                className="border border-slate-600 text-slate-100 hover:border-slate-400 hover:bg-slate-900/80 px-8 py-4 text-lg rounded-full font-semibold transition-all duration-200"
               >
-                <Play className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+                <Play className="mr-2 h-5 w-5" />
                 Watch Demo
               </Button>
             </div>
 
-            <div className={`flex items-center space-x-6 pt-4 transition-all duration-1000 delay-900 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-              <div className="flex items-center space-x-2">
-                <CheckCircle className="h-5 w-5 text-green-500 animate-pulse" />
-                <span className="text-sm text-gray-600 font-medium">30-day free trial</span>
+            <div className={`flex flex-col sm:flex-row gap-4 pt-4 transition-all duration-1000 delay-900 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+              <div className="rounded-3xl border border-white/10 bg-white/5 px-5 py-4 text-sm text-slate-300">
+                <p className="font-semibold text-white">Investor-ready security posture</p>
               </div>
-              <div className="flex items-center space-x-2">
-                <CheckCircle className="h-5 w-5 text-green-500 animate-pulse" />
-                <span className="text-sm text-gray-600 font-medium">No credit card required</span>
+              <div className="rounded-3xl border border-white/10 bg-white/5 px-5 py-4 text-sm text-slate-300">
+                <p className="font-semibold text-white">Rapid deployment for startups</p>
               </div>
             </div>
           </div>
