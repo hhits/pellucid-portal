@@ -1,4 +1,6 @@
 import { Shield, Mail, Phone, MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
+import { companyPages } from "@/lib/siteConfig";
 
 const Footer = () => {
   return (
@@ -33,35 +35,37 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold mb-4">Services</h3>
+            <h3 className="text-lg font-semibold mb-4">Company</h3>
             <ul className="space-y-2 text-gray-400">
-              <li><a href="#" className="hover:text-white transition-colors">Vulnerability Assessment</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Continuous Monitoring</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Threat Intelligence</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Asset Management</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Cloud Security</a></li>
+              {companyPages.map((page) => (
+                <li key={page.path}>
+                  <Link to={page.path} className="hover:text-white transition-colors">
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h3 className="text-lg font-semibold mb-4">Solutions</h3>
             <ul className="space-y-2 text-gray-400">
-              <li><a href="#" className="hover:text-white transition-colors">Enterprise Security</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">SMB Protection</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Cloud-Native Security</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Compliance Management</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Incident Response</a></li>
+              <li><a href="/enterprise-security" className="hover:text-white transition-colors">Enterprise Security</a></li>
+              <li><a href="/smb-protection" className="hover:text-white transition-colors">SMB Protection</a></li>
+              <li><a href="/cloud-native-security" className="hover:text-white transition-colors">Cloud-Native Security</a></li>
+              <li><a href="/compliance-management" className="hover:text-white transition-colors">Compliance Management</a></li>
+              <li><a href="/incident-response" className="hover:text-white transition-colors">Incident Response</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold mb-4">Company</h3>
+            <h3 className="text-lg font-semibold mb-4">Platform</h3>
             <ul className="space-y-2 text-gray-400">
-              <li><a href="#" className="hover:text-white transition-colors">About Us</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">News & Events</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Partner Program</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
+              <li><a href="/vulnerability-management" className="hover:text-white transition-colors">Vulnerability Management</a></li>
+              <li><a href="/security-monitoring" className="hover:text-white transition-colors">Security Monitoring</a></li>
+              <li><a href="/threat-intelligence" className="hover:text-white transition-colors">Threat Intelligence</a></li>
+              <li><a href="/asset-discovery" className="hover:text-white transition-colors">Asset Discovery</a></li>
+              <li><a href="/cloud-security" className="hover:text-white transition-colors">Cloud Security</a></li>
             </ul>
           </div>
         </div>

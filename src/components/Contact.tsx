@@ -122,8 +122,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Email</h4>
-                    <p className="text-gray-600">security@infrawatch.it.com</p>
-                    <p className="text-gray-600">support@infrawatch.it.com</p>
+                    <p className="text-gray-600">info@hhitsolutions.com</p>
+                    <p className="text-gray-600">security@hhitsolutions.com</p>
                   </div>
                 </div>
 

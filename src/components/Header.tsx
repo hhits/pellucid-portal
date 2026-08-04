@@ -1,76 +1,24 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
+import { Link, useNavigate } from "react-router-dom";
 import Logo from "@/components/Logo";
+import { platformNavLinks, solutionNavLinks, sectionLinks } from "@/lib/siteConfig";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
-  const location = useLocation();
 
-  const handleGetDemo = () => {
-    if (location.pathname === '/') {
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      navigate('/#contact');
-    }
-  };
-
-  const handleSolutionsClick = () => {
-    if (location.pathname === '/') {
-      const solutionsSection = document.getElementById('solutions');
-      if (solutionsSection) {
-        solutionsSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      navigate('/#solutions');
-    }
-  };
-
-  const handleResourcesClick = () => {
-    if (location.pathname === '/') {
-      const servicesSection = document.getElementById('services');
-      if (servicesSection) {
-        servicesSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      navigate('/#services');
-    }
-  };
-
-  const handleContactClick = () => {
-    if (location.pathname === '/') {
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      navigate('/#contact');
-    }
+  const handleScrollOrNavigate = (hash: string) => {
+    navigate(`/#${hash}`);
+    setIsMenuOpen(false);
   };
 
   const handlePlatformNavigation = (href: string) => {
     navigate(href);
     setIsMenuOpen(false);
-    // Scroll to top after navigation
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 100);
   };
-
-  const platformServices = [
-    { name: "Vulnerability Management", href: "/vulnerability-management" },
-    { name: "Security Monitoring", href: "/security-monitoring" },
-    { name: "Threat Intelligence", href: "/threat-intelligence" },
-    { name: "Asset Discovery", href: "/asset-discovery" },
-    { name: "Cloud Security", href: "/cloud-security" },
-    { name: "Incident Response", href: "/incident-response" },
-  ];
 
   return (
     <header className="bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100 sticky top-0 z-50">
@@ -95,13 +43,13 @@ const Header = () => {
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="grid w-80 gap-3 p-4 bg-white border border-gray-200 rounded-lg shadow-lg">
-                      {platformServices.map((service) => (
+                      {platformNavLinks.map((service) => (
                         <button
-                          key={service.href}
-                          onClick={() => handlePlatformNavigation(service.href)}
+                          key={service.path}
+                          onClick={() => handlePlatformNavigation(service.path)}
                           className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-gray-100 hover:text-blue-600 focus:bg-gray-100 focus:text-blue-600 text-left w-full"
                         >
-                          <div className="text-sm font-medium leading-none">{service.name}</div>
+                          <div className="text-sm font-medium leading-none">{service.label}</div>
                         </button>
                       ))}
                     </div>
@@ -109,26 +57,17 @@ const Header = () => {
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
-            <button 
-              onClick={handleSolutionsClick}
-              className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide"
-            >
-              Solutions
-            </button>
-            <button 
-              onClick={handleResourcesClick}
-              className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide"
-            >
-              Resources
-            </button>
-            <button 
-              onClick={handleContactClick}
-              className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide"
-            >
-              Contact
-            </button>
-            <Button 
-              onClick={handleGetDemo}
+            {sectionLinks.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => handleScrollOrNavigate(link.id)}
+                className="text-gray-600 hover:text-blue-600 transition-all duration-200 font-medium text-sm uppercase tracking-wide"
+              >
+                {link.label}
+              </button>
+            ))}
+            <Button
+              onClick={() => handleScrollOrNavigate("contact")}
               className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-2.5 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
             >
               Get Demo
@@ -149,47 +88,32 @@ const Header = () => {
               <div className="space-y-2">
                 <div className="text-gray-600 font-medium text-sm uppercase tracking-wide">Platform</div>
                 <div className="pl-4 space-y-2">
-                  {platformServices.map((service) => (
+                  {platformNavLinks.map((service) => (
                     <button
-                      key={service.href}
-                      onClick={() => handlePlatformNavigation(service.href)}
+                      key={service.path}
+                      onClick={() => handlePlatformNavigation(service.path)}
                       className="block text-gray-600 hover:text-blue-600 text-sm text-left w-full"
                     >
-                      {service.name}
+                      {service.label}
                     </button>
                   ))}
                 </div>
               </div>
-              <button 
+              {sectionLinks.map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => {
+                    handleScrollOrNavigate(link.id);
+                    setIsMenuOpen(false);
+                  }}
+                  className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide text-left"
+                >
+                  {link.label}
+                </button>
+              ))}
+              <Button
                 onClick={() => {
-                  handleSolutionsClick();
-                  setIsMenuOpen(false);
-                }}
-                className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide text-left"
-              >
-                Solutions
-              </button>
-              <button 
-                onClick={() => {
-                  handleResourcesClick();
-                  setIsMenuOpen(false);
-                }}
-                className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide text-left"
-              >
-                Resources
-              </button>
-              <button 
-                onClick={() => {
-                  handleContactClick();
-                  setIsMenuOpen(false);
-                }}
-                className="text-gray-600 hover:text-blue-600 font-medium text-sm uppercase tracking-wide text-left"
-              >
-                Contact
-              </button>
-              <Button 
-                onClick={() => {
-                  handleGetDemo();
+                  handleScrollOrNavigate("contact");
                   setIsMenuOpen(false);
                 }}
                 className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white w-full mt-4 py-2.5 rounded-lg font-semibold"

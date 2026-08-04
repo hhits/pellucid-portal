@@ -1,14 +1,14 @@
 
 import { ArrowLeft, Calendar, Clock, ArrowRight } from "lucide-react";
+import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Link } from "react-router-dom";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import PageShell from "@/components/PageShell";
 
 const NewsEvents = () => {
+  const navigate = useNavigate();
   const handleContactUs = () => {
-    window.location.href = "/#contact";
+    navigate("/#contact");
   };
 
   const newsItems = [
@@ -57,9 +57,7 @@ const NewsEvents = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header />
-      
+    <PageShell>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-6xl mx-auto">
           <Link to="/" className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8">
@@ -142,9 +140,7 @@ const NewsEvents = () => {
           </div>
         </div>
       </div>
-      
-      <Footer />
-    </div>
+    </PageShell>
   );
 };
 
