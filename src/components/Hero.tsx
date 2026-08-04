@@ -58,8 +58,8 @@ const Hero = () => {
               </Button>
               <Button 
                 onClick={handleWatchDemo}
-                variant="outline" 
-                className="border border-slate-600 text-slate-100 hover:border-slate-400 hover:bg-slate-900/80 px-8 py-4 text-lg rounded-full font-semibold transition-all duration-200"
+                variant="secondary"
+                className="bg-white/10 border border-white/20 text-white hover:bg-white/20 px-8 py-4 text-lg rounded-full font-semibold transition-all duration-200"
               >
                 <Play className="mr-2 h-5 w-5" />
                 Watch Demo
