@@ -1,0 +1,5 @@
+# Accepted findings go here, each with a one-line reason -- not a blanket
+# severity suppression. Currently empty: the built image (nginx-unprivileged
+# alpine-slim base) scans clean with zero HIGH/CRITICAL findings as of this
+# writing (confirmed via a local `trivy image` run before this file was
+# created, same as build-images.yml's own CI gate).

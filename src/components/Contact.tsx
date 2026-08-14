@@ -6,6 +6,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { useState, useEffect } from "react";
 
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
+
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [formData, setFormData] = useState({
@@ -15,16 +17,46 @@ const Contact = () => {
     company: '',
     message: ''
   });
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 100);
     return () => clearTimeout(timer);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Form submission logic would go here
+    setStatus("submitting");
+    setErrorMessage("");
+
+    // Maps onto infrawatch-observe's POST /waitlist (WaitlistIn: email,
+    // company?, note?) -- that endpoint has no first/last name fields, so
+    // the name + free-text message are combined into `note`.
+    const name = [formData.firstName, formData.lastName].filter(Boolean).join(" ");
+    const note = [name, formData.message].filter(Boolean).join(" -- ");
+    const appUrl = import.meta.env.VITE_APP_URL || "https://app.infrawatch.ai";
+
+    try {
+      const res = await fetch(`${appUrl}/waitlist`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: formData.email,
+          company: formData.company || undefined,
+          note: note || undefined,
+        }),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        throw new Error(body?.detail ? JSON.stringify(body.detail) : `request failed (${res.status})`);
+      }
+      setStatus("success");
+      setFormData({ firstName: '', lastName: '', email: '', company: '', message: '' });
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(err instanceof Error ? err.message : "Something went wrong -- please try again.");
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -99,13 +131,22 @@ const Contact = () => {
                     onChange={handleInputChange}
                     className="transition-all duration-200 focus:scale-105"
                   />
-                  <Button 
+                  <Button
                     type="submit"
-                    className="w-full bg-blue-600 hover:bg-blue-700 hover:scale-105 transition-all duration-200 group"
+                    disabled={status === "submitting"}
+                    className="w-full bg-blue-600 hover:bg-blue-700 hover:scale-105 transition-all duration-200 group disabled:opacity-60 disabled:hover:scale-100"
                   >
                     <Send className="mr-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    Send Message
+                    {status === "submitting" ? "Sending..." : "Send Message"}
                   </Button>
+                  {status === "success" && (
+                    <p className="text-sm text-green-600 text-center">
+                      Thanks -- we've got your message and will be in touch within 24 hours.
+                    </p>
+                  )}
+                  {status === "error" && (
+                    <p className="text-sm text-red-600 text-center">{errorMessage}</p>
+                  )}
                 </form>
               </CardContent>
             </Card>

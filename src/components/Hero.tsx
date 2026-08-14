@@ -12,7 +12,7 @@ const Hero = () => {
   }, []);
 
   const handleStartTrial = () => {
-    window.location.href = "/#contact";
+    window.location.href = `${import.meta.env.VITE_APP_URL || "https://app.infrawatch.ai"}/#/signup`;
   };
 
   const handleWatchDemo = () => {
