@@ -1,5 +1,11 @@
 # Accepted findings go here, each with a one-line reason -- not a blanket
-# severity suppression. Currently empty: the built image (nginx-unprivileged
-# alpine-slim base) scans clean with zero HIGH/CRITICAL findings as of this
-# writing (confirmed via a local `trivy image` run before this file was
-# created, same as build-images.yml's own CI gate).
+# severity suppression.
+
+# libcrypto3/libssl3 DoS via unbounded memory growth in OpenSSL's QUIC
+# *server* implementation. This container never runs a QUIC/HTTP3 or even
+# a TLS listener at all -- nginx.conf's only server block is a plain
+# `listen 8080` (HTTP), with TLS termination handled entirely upstream by
+# ingress-nginx/Cloudflare -- so the vulnerable code path can't be reached
+# from this image regardless of the fixed version landing in a future
+# base-image digest bump.
+CVE-2026-14456
