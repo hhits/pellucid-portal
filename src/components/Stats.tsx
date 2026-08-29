@@ -38,7 +38,7 @@ const Stats = () => {
     targets.forEach((target, index) => {
       let start = 0;
       const increment = target / (durations[index] / 50);
-      
+
       const timer = setInterval(() => {
         start += increment;
         if (start >= target) {
@@ -65,52 +65,44 @@ const Stats = () => {
   };
 
   return (
-    <section 
+    <section
       ref={sectionRef}
-      className="py-24 bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden"
+      className="py-24 bg-slate-950 relative overflow-hidden border-y border-white/10"
     >
-      {/* Animated Background Pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:20px_20px] animate-pulse"></div>
-      
-      {/* Floating elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-10 left-10 w-4 h-4 bg-blue-400/30 rounded-full animate-ping"></div>
-        <div className="absolute top-32 right-20 w-6 h-6 bg-indigo-400/30 rounded-full animate-ping delay-1000"></div>
-        <div className="absolute bottom-20 left-1/3 w-4 h-4 bg-cyan-400/30 rounded-full animate-ping delay-2000"></div>
-        <div className="absolute bottom-40 right-1/3 w-5 h-5 bg-purple-400/30 rounded-full animate-ping delay-500"></div>
-      </div>
-      
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:48px_48px]"></div>
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-cyan-500/5 blur-[100px] rounded-full"></div>
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Trusted by Security Leaders Worldwide
+            Built for teams that need to move fast and stay secure
           </h2>
-          <p className="text-blue-200 text-lg max-w-2xl mx-auto">
-            Join thousands of organizations protecting their digital infrastructure with Pellucid
+          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+            The same platform we run our own infrastructure on.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((stat, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className={`text-center group transition-all duration-1000 delay-${index * 200} ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
             >
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 border border-white/20 hover:scale-105 hover:rotate-1 transform">
-                <div className="text-4xl md:text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform duration-300">
+              <div className="rounded-xl p-8 bg-white/[0.03] hover:bg-white/[0.06] transition-all duration-300 border border-white/10 hover:border-cyan-500/30">
+                <div className="font-mono text-4xl md:text-5xl font-bold text-white mb-2">
                   {isVisible ? (
                     <>
                       {formatNumber(counters[index], index)}
-                      <span className="text-blue-300">{stat.suffix}</span>
+                      <span className="text-cyan-400">{stat.suffix}</span>
                     </>
                   ) : (
                     `0${stat.suffix}`
                   )}
                 </div>
-                <div className="text-blue-200 font-semibold text-lg mb-1">
+                <div className="text-slate-200 font-semibold text-lg mb-1">
                   {stat.label}
                 </div>
-                <div className="text-blue-300 text-sm">
+                <div className="text-slate-500 text-sm">
                   {stat.description}
                 </div>
               </div>

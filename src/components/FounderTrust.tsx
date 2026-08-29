@@ -14,8 +14,8 @@ const FounderTrust = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 xl:grid-cols-[1.2fr_0.8fr] items-center">
           <div className="space-y-8">
-            <div className="inline-flex items-center gap-3 rounded-full bg-white/10 px-4 py-2 text-sm uppercase tracking-[0.24em] text-slate-200">
-              <ShieldCheck className="h-5 w-5 text-blue-400" />
+            <div className="inline-flex items-center gap-3 rounded-full border border-cyan-500/30 bg-cyan-500/5 px-4 py-2 text-xs font-mono uppercase tracking-[0.24em] text-cyan-400">
+              <ShieldCheck className="h-5 w-5" />
               Trusted by growth-stage founders
             </div>
             <div>
@@ -36,9 +36,9 @@ const FounderTrust = () => {
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-white/10 bg-slate-900/90 p-10 shadow-2xl shadow-slate-950/50">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-10 shadow-2xl shadow-slate-950/50">
             <div className="flex items-center gap-4 mb-8">
-              <div className="flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-600 to-sky-500 text-white">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
                 <Users className="h-7 w-7" />
               </div>
               <div>
@@ -53,22 +53,22 @@ const FounderTrust = () => {
               <p className="text-sm uppercase tracking-[0.2em] text-slate-500">Key outcomes</p>
               <ul className="mt-4 space-y-3 text-slate-300">
                 <li className="flex items-center gap-3">
-                  <Sparkles className="h-4 w-4 text-sky-400" />
+                  <Sparkles className="h-4 w-4 text-cyan-400" />
                   Reduced security onboarding from weeks to days
                 </li>
                 <li className="flex items-center gap-3">
-                  <Sparkles className="h-4 w-4 text-sky-400" />
+                  <Sparkles className="h-4 w-4 text-cyan-400" />
                   Clear risk metrics for investors and partners
                 </li>
                 <li className="flex items-center gap-3">
-                  <Sparkles className="h-4 w-4 text-sky-400" />
+                  <Sparkles className="h-4 w-4 text-cyan-400" />
                   Continuous cloud monitoring with no extra headcount
                 </li>
               </ul>
             </div>
             <Button
               onClick={() => window.location.href = '/#contact'}
-              className="mt-10 w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6 py-4 text-base font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-200"
+              className="mt-10 w-full inline-flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-6 py-4 text-base font-semibold rounded-md shadow-[0_0_30px_-8px_rgba(34,211,238,0.6)] transition-all duration-200"
             >
               Talk to our startup security team
               <ArrowRight className="h-5 w-5" />

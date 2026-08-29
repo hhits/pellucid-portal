@@ -16,7 +16,7 @@ const WhyChoosePellucid = () => {
     {
       icon: Clock3,
       title: "Operational Confidence",
-      description: "Continuous monitoring, automatic incident response, and governance-grade controls that scale with your product.",
+      description: "Continuous monitoring, scoped automated response, and governance-grade controls that scale with your product.",
     }
   ];
 
@@ -25,7 +25,7 @@ const WhyChoosePellucid = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
           <div>
-            <p className="inline-flex items-center rounded-full bg-indigo-50 px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-indigo-700 mb-6">
+            <p className="inline-flex items-center rounded-full bg-cyan-50 px-4 py-2 text-sm font-mono uppercase tracking-[0.24em] text-cyan-700 mb-6">
               Why Pellucid?
             </p>
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-6">
@@ -39,8 +39,8 @@ const WhyChoosePellucid = () => {
 
           <div className="grid gap-6">
             {points.map((point) => (
-              <div key={point.title} className="rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-sm hover:shadow-lg transition-shadow duration-300">
-                <div className="flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white mb-5">
+              <div key={point.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-8 shadow-sm hover:shadow-lg hover:border-cyan-300 transition-all duration-300">
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-slate-900 text-cyan-400 mb-5">
                   <point.icon className="h-7 w-7" />
                 </div>
                 <h3 className="text-xl font-semibold text-slate-900 mb-3">{point.title}</h3>
@@ -53,7 +53,7 @@ const WhyChoosePellucid = () => {
         <div className="mt-16 text-center">
           <Button
             onClick={() => window.location.href = '/#contact'}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-600 text-white px-8 py-4 text-lg font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-200"
+            className="inline-flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 text-lg font-semibold rounded-md shadow-[0_0_30px_-8px_rgba(34,211,238,0.6)] transition-all duration-200"
           >
             Secure your investor-ready roadmap
             <ArrowRight className="h-5 w-5" />
