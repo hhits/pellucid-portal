@@ -17,7 +17,7 @@ const CloudSecurity = () => {
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-4xl mx-auto">
-          <Link to="/#services" className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8">
+          <Link to="/#services" className="inline-flex items-center text-cyan-600 hover:text-cyan-700 mb-8">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Platform
           </Link>
@@ -37,7 +37,7 @@ const CloudSecurity = () => {
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             <Card className="border-0 shadow-lg">
               <CardHeader>
-                <Cloud className="h-8 w-8 text-blue-600 mb-4" />
+                <Cloud className="h-8 w-8 text-cyan-600 mb-4" />
                 <CardTitle className="text-lg">Multi-cloud Support</CardTitle>
               </CardHeader>
               <CardContent>
@@ -57,7 +57,7 @@ const CloudSecurity = () => {
 
             <Card className="border-0 shadow-lg">
               <CardHeader>
-                <Code className="h-8 w-8 text-purple-600 mb-4" />
+                <Code className="h-8 w-8 text-cyan-700 mb-4" />
                 <CardTitle className="text-lg">DevSecOps Integration</CardTitle>
               </CardHeader>
               <CardContent>
@@ -97,7 +97,7 @@ const CloudSecurity = () => {
           <div className="text-center">
             <Button 
               onClick={handleGetStarted}
-              className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white px-8 py-3 rounded-xl font-semibold"
+              className="bg-cyan-500 hover:bg-cyan-400 text-white px-8 py-3 rounded-xl font-semibold"
             >
               Secure Your Cloud
             </Button>

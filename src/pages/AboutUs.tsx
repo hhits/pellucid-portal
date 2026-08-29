@@ -15,7 +15,7 @@ const AboutUs = () => {
     <PageShell>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-4xl mx-auto">
-          <Link to="/" className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8">
+          <Link to="/" className="inline-flex items-center text-cyan-600 hover:text-cyan-700 mb-8">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Home
           </Link>
@@ -32,7 +32,7 @@ const AboutUs = () => {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <Card className="border-0 shadow-lg">
               <CardHeader>
-                <Target className="h-8 w-8 text-blue-600 mb-4" />
+                <Target className="h-8 w-8 text-cyan-600 mb-4" />
                 <CardTitle className="text-lg">Our Mission</CardTitle>
               </CardHeader>
               <CardContent>
@@ -63,8 +63,8 @@ const AboutUs = () => {
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             <div className="text-center">
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="h-8 w-8 text-blue-600" />
+              <div className="bg-cyan-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Users className="h-8 w-8 text-cyan-600" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Expert Team</h3>
               <p className="text-gray-600">Cybersecurity professionals with decades of combined experience</p>
@@ -79,8 +79,8 @@ const AboutUs = () => {
             </div>
 
             <div className="text-center">
-              <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Target className="h-8 w-8 text-purple-600" />
+              <div className="bg-cyan-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Target className="h-8 w-8 text-cyan-700" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Innovation Focus</h3>
               <p className="text-gray-600">Continuous innovation in threat detection and prevention</p>
@@ -90,7 +90,7 @@ const AboutUs = () => {
           <div className="text-center">
             <Button 
               onClick={handleContactUs}
-              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-3 rounded-xl font-semibold"
+              className="bg-cyan-500 hover:bg-cyan-400 text-white px-8 py-3 rounded-xl font-semibold"
             >
               Get in Touch
             </Button>

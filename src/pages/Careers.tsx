@@ -42,7 +42,7 @@ const Careers = () => {
     <PageShell>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-4xl mx-auto">
-          <Link to="/" className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8">
+          <Link to="/" className="inline-flex items-center text-cyan-600 hover:text-cyan-700 mb-8">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Home
           </Link>
@@ -59,7 +59,7 @@ const Careers = () => {
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             <Card className="border-0 shadow-lg text-center">
               <CardHeader>
-                <Users className="h-8 w-8 text-blue-600 mx-auto mb-4" />
+                <Users className="h-8 w-8 text-cyan-600 mx-auto mb-4" />
                 <CardTitle className="text-lg">Collaborative Culture</CardTitle>
               </CardHeader>
               <CardContent>
@@ -79,7 +79,7 @@ const Careers = () => {
 
             <Card className="border-0 shadow-lg text-center">
               <CardHeader>
-                <Clock className="h-8 w-8 text-purple-600 mx-auto mb-4" />
+                <Clock className="h-8 w-8 text-cyan-700 mx-auto mb-4" />
                 <CardTitle className="text-lg">Work-Life Balance</CardTitle>
               </CardHeader>
               <CardContent>
@@ -114,7 +114,7 @@ const Careers = () => {
                       </div>
                       <Button 
                         onClick={handleApply}
-                        className="bg-blue-600 hover:bg-blue-700 text-white"
+                        className="bg-cyan-600 hover:bg-cyan-500 text-white"
                       >
                         Apply Now
                       </Button>
@@ -132,7 +132,7 @@ const Careers = () => {
             </p>
             <Button 
               onClick={handleApply}
-              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-3 rounded-xl font-semibold"
+              className="bg-cyan-500 hover:bg-cyan-400 text-white px-8 py-3 rounded-xl font-semibold"
             >
               Send Your Resume
             </Button>

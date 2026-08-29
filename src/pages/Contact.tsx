@@ -17,7 +17,7 @@ const Contact = () => {
     <PageShell>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-6xl mx-auto">
-          <Link to="/" className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8">
+          <Link to="/" className="inline-flex items-center text-cyan-600 hover:text-cyan-700 mb-8">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Home
           </Link>
@@ -50,7 +50,7 @@ const Contact = () => {
                         <input
                           type="text"
                           id="firstName"
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                           required
                         />
                       </div>
@@ -61,7 +61,7 @@ const Contact = () => {
                         <input
                           type="text"
                           id="lastName"
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                           required
                         />
                       </div>
@@ -75,7 +75,7 @@ const Contact = () => {
                         <input
                           type="email"
                           id="email"
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                           required
                         />
                       </div>
@@ -86,7 +86,7 @@ const Contact = () => {
                         <input
                           type="text"
                           id="company"
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                         />
                       </div>
                     </div>
@@ -97,7 +97,7 @@ const Contact = () => {
                       </label>
                       <select
                         id="subject"
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                         required
                       >
                         <option value="">Select a subject</option>
@@ -116,7 +116,7 @@ const Contact = () => {
                       <textarea
                         id="message"
                         rows={6}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                         placeholder="Tell us about your security needs..."
                         required
                       ></textarea>
@@ -124,7 +124,7 @@ const Contact = () => {
 
                     <Button 
                       type="submit"
-                      className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white py-3 rounded-xl font-semibold"
+                      className="w-full bg-cyan-500 hover:bg-cyan-400 text-white py-3 rounded-xl font-semibold"
                     >
                       Send Message
                     </Button>
@@ -137,7 +137,7 @@ const Contact = () => {
               <Card className="border-0 shadow-lg">
                 <CardContent className="p-6">
                   <div className="flex items-center mb-4">
-                    <Mail className="h-6 w-6 text-blue-600 mr-3" />
+                    <Mail className="h-6 w-6 text-cyan-600 mr-3" />
                     <h3 className="text-lg font-semibold text-gray-900">Email Us</h3>
                   </div>
                   <p className="text-gray-600">security@pellucid.app</p>
@@ -147,7 +147,7 @@ const Contact = () => {
               <Card className="border-0 shadow-lg">
                 <CardContent className="p-6">
                   <div className="flex items-center mb-4">
-                    <Phone className="h-6 w-6 text-blue-600 mr-3" />
+                    <Phone className="h-6 w-6 text-cyan-600 mr-3" />
                     <h3 className="text-lg font-semibold text-gray-900">Call Us</h3>
                   </div>
                   <p className="text-gray-600">+1 (650) 713-8630</p>
@@ -157,7 +157,7 @@ const Contact = () => {
               <Card className="border-0 shadow-lg">
                 <CardContent className="p-6">
                   <div className="flex items-center mb-4">
-                    <MapPin className="h-6 w-6 text-blue-600 mr-3" />
+                    <MapPin className="h-6 w-6 text-cyan-600 mr-3" />
                     <h3 className="text-lg font-semibold text-gray-900">Visit Us</h3>
                   </div>
                   <p className="text-gray-600">
@@ -171,14 +171,14 @@ const Contact = () => {
               <Card className="border-0 shadow-lg">
                 <CardContent className="p-6">
                   <div className="flex items-center mb-4">
-                    <Clock className="h-6 w-6 text-blue-600 mr-3" />
+                    <Clock className="h-6 w-6 text-cyan-600 mr-3" />
                     <h3 className="text-lg font-semibold text-gray-900">Business Hours</h3>
                   </div>
                   <div className="text-gray-600 space-y-1">
                     <p>Monday - Friday: 8:00 AM - 6:00 PM CST</p>
                     <p>Saturday: 9:00 AM - 2:00 PM CST</p>
                     <p>Sunday: Closed</p>
-                    <p className="text-sm text-blue-600 mt-2">24/7 Emergency Support Available</p>
+                    <p className="text-sm text-cyan-600 mt-2">24/7 Emergency Support Available</p>
                   </div>
                 </CardContent>
               </Card>

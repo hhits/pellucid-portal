@@ -17,13 +17,13 @@ const ThreatIntelligence = () => {
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-4xl mx-auto">
-          <Link to="/#services" className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8">
+          <Link to="/#services" className="inline-flex items-center text-cyan-600 hover:text-cyan-700 mb-8">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Platform
           </Link>
 
           <div className="text-center mb-12">
-            <div className="bg-gradient-to-br from-purple-500 to-purple-600 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <div className="bg-gradient-to-br from-cyan-600 to-cyan-700 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
               <AlertTriangle className="h-10 w-10 text-white" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
@@ -37,7 +37,7 @@ const ThreatIntelligence = () => {
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             <Card className="border-0 shadow-lg">
               <CardHeader>
-                <Globe className="h-8 w-8 text-blue-600 mb-4" />
+                <Globe className="h-8 w-8 text-cyan-600 mb-4" />
                 <CardTitle className="text-lg">Global Threat Feeds</CardTitle>
               </CardHeader>
               <CardContent>
@@ -97,7 +97,7 @@ const ThreatIntelligence = () => {
           <div className="text-center">
             <Button 
               onClick={handleGetStarted}
-              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 rounded-xl font-semibold"
+              className="bg-cyan-500 hover:bg-cyan-400 text-white px-8 py-3 rounded-xl font-semibold"
             >
               Access Threat Intelligence
             </Button>

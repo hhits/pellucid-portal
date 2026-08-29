@@ -17,7 +17,7 @@ const SMBProtectionSolution = () => {
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-4xl mx-auto">
-          <Link to="/#solutions" className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8">
+          <Link to="/#solutions" className="inline-flex items-center text-cyan-600 hover:text-cyan-700 mb-8">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Solutions
           </Link>
@@ -47,7 +47,7 @@ const SMBProtectionSolution = () => {
 
             <Card className="border-0 shadow-lg">
               <CardHeader>
-                <Shield className="h-8 w-8 text-blue-600 mb-4" />
+                <Shield className="h-8 w-8 text-cyan-600 mb-4" />
                 <CardTitle className="text-lg">Essential Security</CardTitle>
               </CardHeader>
               <CardContent>
@@ -57,7 +57,7 @@ const SMBProtectionSolution = () => {
 
             <Card className="border-0 shadow-lg">
               <CardHeader>
-                <Clock className="h-8 w-8 text-purple-600 mb-4" />
+                <Clock className="h-8 w-8 text-cyan-700 mb-4" />
                 <CardTitle className="text-lg">Quick Setup</CardTitle>
               </CardHeader>
               <CardContent>

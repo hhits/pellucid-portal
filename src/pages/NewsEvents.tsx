@@ -26,7 +26,7 @@ const NewsEvents = () => {
     <PageShell>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-6xl mx-auto">
-          <Link to="/" className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8">
+          <Link to="/" className="inline-flex items-center text-cyan-600 hover:text-cyan-700 mb-8">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Home
           </Link>
@@ -54,14 +54,14 @@ const NewsEvents = () => {
                         <div className="flex items-center space-x-2 text-sm text-gray-500">
                           <Calendar className="h-4 w-4" />
                           <span>{item.date}</span>
-                          <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">
+                          <span className="bg-cyan-50 text-cyan-700 px-2 py-1 rounded-full text-xs">
                             {item.category}
                           </span>
                         </div>
                       </div>
                       <h3 className="text-xl font-semibold text-gray-900 mb-3">{item.title}</h3>
                       <p className="text-gray-600 mb-4">{item.excerpt}</p>
-                      <Button variant="outline" className="text-blue-600 border-blue-600 hover:bg-blue-600 hover:text-white">
+                      <Button variant="outline" className="text-cyan-600 border-cyan-600 hover:bg-cyan-600 hover:text-white">
                         Read More
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
@@ -102,7 +102,7 @@ const NewsEvents = () => {
                   </p>
                   <Button 
                     onClick={handleContactUs}
-                    className="bg-blue-600 hover:bg-blue-700 text-white w-full"
+                    className="bg-cyan-600 hover:bg-cyan-500 text-white w-full"
                   >
                     Subscribe Now
                   </Button>

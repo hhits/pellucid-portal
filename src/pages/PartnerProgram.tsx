@@ -22,7 +22,7 @@ const PartnerProgram = () => {
         "Basic lead sharing",
         "Partner portal access"
       ],
-      gradient: "from-blue-500 to-blue-600"
+      gradient: "from-cyan-500 to-cyan-600"
     },
     {
       title: "Silver Partner",
@@ -54,13 +54,13 @@ const PartnerProgram = () => {
     <PageShell>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-6xl mx-auto">
-          <Link to="/" className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8">
+          <Link to="/" className="inline-flex items-center text-cyan-600 hover:text-cyan-700 mb-8">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Home
           </Link>
 
           <div className="text-center mb-12">
-            <div className="bg-gradient-to-br from-blue-500 to-indigo-600 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <div className="bg-slate-900 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
               <Handshake className="h-10 w-10 text-white" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
@@ -74,7 +74,7 @@ const PartnerProgram = () => {
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             <Card className="border-0 shadow-lg text-center">
               <CardHeader>
-                <Handshake className="h-8 w-8 text-blue-600 mx-auto mb-4" />
+                <Handshake className="h-8 w-8 text-cyan-600 mx-auto mb-4" />
                 <CardTitle className="text-lg">Strategic Partnerships</CardTitle>
               </CardHeader>
               <CardContent>
@@ -118,7 +118,7 @@ const PartnerProgram = () => {
                     <ul className="space-y-3">
                       {tier.benefits.map((benefit, benefitIndex) => (
                         <li key={benefitIndex} className="flex items-start text-gray-600">
-                          <div className="w-2 h-2 bg-blue-500 rounded-full mr-3 mt-2 flex-shrink-0"></div>
+                          <div className="w-2 h-2 bg-cyan-500 rounded-full mr-3 mt-2 flex-shrink-0"></div>
                           <span>{benefit}</span>
                         </li>
                       ))}
@@ -163,7 +163,7 @@ const PartnerProgram = () => {
             </p>
             <Button 
               onClick={handleJoinProgram}
-              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-3 rounded-xl font-semibold"
+              className="bg-cyan-500 hover:bg-cyan-400 text-white px-8 py-3 rounded-xl font-semibold"
             >
               Join Partner Program
             </Button>

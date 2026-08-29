@@ -17,13 +17,13 @@ const SecurityMonitoring = () => {
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-4xl mx-auto">
-          <Link to="/#services" className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-8">
+          <Link to="/#services" className="inline-flex items-center text-cyan-600 hover:text-cyan-700 mb-8">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Platform
           </Link>
 
           <div className="text-center mb-12">
-            <div className="bg-gradient-to-br from-indigo-500 to-indigo-600 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <div className="bg-gradient-to-br from-cyan-500 to-cyan-600 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
               <Activity className="h-10 w-10 text-white" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
@@ -37,7 +37,7 @@ const SecurityMonitoring = () => {
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             <Card className="border-0 shadow-lg">
               <CardHeader>
-                <Eye className="h-8 w-8 text-blue-600 mb-4" />
+                <Eye className="h-8 w-8 text-cyan-600 mb-4" />
                 <CardTitle className="text-lg">24/7 Monitoring</CardTitle>
               </CardHeader>
               <CardContent>
@@ -57,7 +57,7 @@ const SecurityMonitoring = () => {
 
             <Card className="border-0 shadow-lg">
               <CardHeader>
-                <Brain className="h-8 w-8 text-purple-600 mb-4" />
+                <Brain className="h-8 w-8 text-cyan-700 mb-4" />
                 <CardTitle className="text-lg">ML-powered Detection</CardTitle>
               </CardHeader>
               <CardContent>
@@ -97,7 +97,7 @@ const SecurityMonitoring = () => {
           <div className="text-center">
             <Button 
               onClick={handleGetStarted}
-              className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-8 py-3 rounded-xl font-semibold"
+              className="bg-cyan-500 hover:bg-cyan-400 text-white px-8 py-3 rounded-xl font-semibold"
             >
               Start Security Monitoring
             </Button>
