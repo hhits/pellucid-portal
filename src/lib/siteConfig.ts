@@ -84,8 +84,8 @@ export const platformPages: SectionPageData[] = [
       },
       {
         icon: FileText,
-        title: "Compliance Reporting",
-        description: "Automated compliance reports for SOC 2, PCI DSS, HIPAA, and other industry standards.",
+        title: "Compliance Readiness Tracking",
+        description: "Track SOC 2, ISO 27001, and GDPR control readiness with evidence collection -- an internal readiness tool, not a certification or audit.",
       },
     ],
     details: [

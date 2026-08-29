@@ -11,50 +11,16 @@ const NewsEvents = () => {
     navigate("/#contact");
   };
 
-  const newsItems = [
-    {
-      title: "Pellucid Launches Advanced Threat Intelligence Platform",
-      date: "December 15, 2024",
-      category: "Product Release",
-      excerpt: "New AI-powered threat intelligence capabilities provide real-time insights into emerging cybersecurity threats."
-    },
-    {
-      title: "Cybersecurity Summit 2024 - Houston",
-      date: "January 20, 2025",
-      category: "Event",
-      excerpt: "Join us at the premier cybersecurity conference in Houston. Pellucid will be presenting latest innovations."
-    },
-    {
-      title: "Partnership with Leading Cloud Providers",
-      date: "November 30, 2024",
-      category: "Partnership",
-      excerpt: "Strategic partnerships enhance multi-cloud security capabilities and provide seamless integration."
-    },
-    {
-      title: "SOC 2 Type II Certification Achieved",
-      date: "November 10, 2024",
-      category: "Compliance",
-      excerpt: "Pellucid achieves SOC 2 Type II certification, demonstrating commitment to security and compliance."
-    }
-  ];
+  // Previously hardcoded fabricated news items (a false "SOC 2 Type II
+  // Certification Achieved" announcement, a fake product-launch/partnership
+  // history, and unverified claims of attending real third-party
+  // conferences like RSA) -- removed 2026-08-29 as part of an audit of
+  // marketing claims against the actual product. Replace with real
+  // announcements/events as they genuinely happen; the empty-state below
+  // is honest until then.
+  const newsItems: { title: string; date: string; category: string; excerpt: string }[] = [];
 
-  const upcomingEvents = [
-    {
-      title: "Webinar: Zero Trust Security Architecture",
-      date: "January 15, 2025",
-      time: "2:00 PM CST"
-    },
-    {
-      title: "RSA Conference 2025",
-      date: "May 6-9, 2025",
-      time: "San Francisco, CA"
-    },
-    {
-      title: "Houston Tech Security Meetup",
-      date: "February 20, 2025",
-      time: "6:00 PM CST"
-    }
-  ];
+  const upcomingEvents: { title: string; date: string; time: string }[] = [];
 
   return (
     <PageShell>
@@ -77,6 +43,9 @@ const NewsEvents = () => {
           <div className="grid lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Latest News</h2>
+              {newsItems.length === 0 && (
+                <p className="text-gray-500">No announcements yet -- check back soon.</p>
+              )}
               <div className="space-y-6">
                 {newsItems.map((item, index) => (
                   <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-shadow">
@@ -104,6 +73,9 @@ const NewsEvents = () => {
 
             <div>
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Upcoming Events</h2>
+              {upcomingEvents.length === 0 && (
+                <p className="text-gray-500 mb-4">No events scheduled yet.</p>
+              )}
               <div className="space-y-4">
                 {upcomingEvents.map((event, index) => (
                   <Card key={index} className="border-0 shadow-lg">
