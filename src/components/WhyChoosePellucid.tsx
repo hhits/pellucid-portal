@@ -1,7 +1,7 @@
 import { BadgeCheck, Sparkles, Clock3, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const WhyChooseInfraWatch = () => {
+const WhyChoosePellucid = () => {
   const points = [
     {
       icon: Sparkles,
@@ -26,13 +26,13 @@ const WhyChooseInfraWatch = () => {
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
           <div>
             <p className="inline-flex items-center rounded-full bg-indigo-50 px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-indigo-700 mb-6">
-              Why InfraWatch?
+              Why Pellucid?
             </p>
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-6">
               Built to help startups move fast without sacrificing security credibility.
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-              InfraWatch turns security from a checklist into a competitive advantage for early-stage companies, founders, and growth teams.
+              Pellucid turns security from a checklist into a competitive advantage for early-stage companies, founders, and growth teams.
               Secure infrastructure, strengthen investor confidence, and scale with confidence.
             </p>
           </div>
@@ -64,4 +64,4 @@ const WhyChooseInfraWatch = () => {
   );
 };
 
-export default WhyChooseInfraWatch;
+export default WhyChoosePellucid;

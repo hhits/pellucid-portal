@@ -13,7 +13,7 @@ const NewsEvents = () => {
 
   const newsItems = [
     {
-      title: "InfraWatch Launches Advanced Threat Intelligence Platform",
+      title: "Pellucid Launches Advanced Threat Intelligence Platform",
       date: "December 15, 2024",
       category: "Product Release",
       excerpt: "New AI-powered threat intelligence capabilities provide real-time insights into emerging cybersecurity threats."
@@ -22,7 +22,7 @@ const NewsEvents = () => {
       title: "Cybersecurity Summit 2024 - Houston",
       date: "January 20, 2025",
       category: "Event",
-      excerpt: "Join us at the premier cybersecurity conference in Houston. InfraWatch will be presenting latest innovations."
+      excerpt: "Join us at the premier cybersecurity conference in Houston. Pellucid will be presenting latest innovations."
     },
     {
       title: "Partnership with Leading Cloud Providers",
@@ -34,7 +34,7 @@ const NewsEvents = () => {
       title: "SOC 2 Type II Certification Achieved",
       date: "November 10, 2024",
       category: "Compliance",
-      excerpt: "InfraWatch achieves SOC 2 Type II certification, demonstrating commitment to security and compliance."
+      excerpt: "Pellucid achieves SOC 2 Type II certification, demonstrating commitment to security and compliance."
     }
   ];
 
@@ -70,7 +70,7 @@ const NewsEvents = () => {
               News & Events
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Stay updated with the latest news, product releases, and events from InfraWatch and the cybersecurity industry.
+              Stay updated with the latest news, product releases, and events from Pellucid and the cybersecurity industry.
             </p>
           </div>
 

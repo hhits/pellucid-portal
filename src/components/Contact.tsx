@@ -30,12 +30,12 @@ const Contact = () => {
     setStatus("submitting");
     setErrorMessage("");
 
-    // Maps onto infrawatch-observe's POST /waitlist (WaitlistIn: email,
+    // Maps onto pellucid-observe's POST /waitlist (WaitlistIn: email,
     // company?, note?) -- that endpoint has no first/last name fields, so
     // the name + free-text message are combined into `note`.
     const name = [formData.firstName, formData.lastName].filter(Boolean).join(" ");
     const note = [name, formData.message].filter(Boolean).join(" -- ");
-    const appUrl = import.meta.env.VITE_APP_URL || "https://app.infrawatch.ai";
+    const appUrl = import.meta.env.VITE_APP_URL || "https://app.pellucid.app";
 
     try {
       const res = await fetch(`${appUrl}/waitlist`, {

@@ -1,7 +1,7 @@
 import { writeFileSync } from "fs"
 import { resolve } from "path"
 
-const BASE_URL = "https://infrawatch-portal.lovable.app"
+const BASE_URL = "https://pellucid-portal.lovable.app"
 
 const entries = [
   { path: "/", changefreq: "weekly", priority: "1.0" },

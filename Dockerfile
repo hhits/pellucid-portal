@@ -1,7 +1,7 @@
 # Multi-stage: build the Vite/React SPA, then serve the static output via
 # nginx. Non-root end to end (nginxinc/nginx-unprivileged listens on 8080
-# as uid 101 by default), matching the rest of the InfraWatch stack's
-# pod-hardening baseline (see infrawatch-observe/CLAUDE.md).
+# as uid 101 by default), matching the rest of the Pellucid stack's
+# pod-hardening baseline (see pellucid/CLAUDE.md).
 FROM node:20-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./

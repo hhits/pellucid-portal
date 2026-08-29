@@ -3,7 +3,7 @@
 import { writeFileSync } from "fs"
 import { resolve } from "path"
 
-const BASE_URL = "https://infrawatch-portal.lovable.app"
+const BASE_URL = "https://pellucid-portal.lovable.app"
 
 interface SitemapEntry {
   path: string

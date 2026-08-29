@@ -22,7 +22,7 @@ const AboutUs = () => {
 
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              About InfraWatch
+              About Pellucid
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Leading the future of cybersecurity with innovative infrastructure protection and monitoring solutions. Powered by H&H IT Solutions.
@@ -54,7 +54,7 @@ const AboutUs = () => {
           <div className="prose max-w-none mb-12">
             <h2 className="text-2xl font-bold text-gray-900 mb-6">Our Story</h2>
             <p className="text-gray-600 mb-6">
-              InfraWatch was founded with a simple yet powerful vision: to democratize enterprise-grade cybersecurity for organizations of all sizes. As a flagship product of H&H IT Solutions, we combine cutting-edge technology with practical expertise to deliver security solutions that are both powerful and accessible.
+              Pellucid was founded with a simple yet powerful vision: to democratize enterprise-grade cybersecurity for organizations of all sizes. As a flagship product of H&H IT Solutions, we combine cutting-edge technology with practical expertise to deliver security solutions that are both powerful and accessible.
             </p>
             <p className="text-gray-600 mb-6">
               Our team of cybersecurity experts, engineers, and researchers work tirelessly to stay ahead of emerging threats and provide our clients with the tools they need to protect their digital infrastructure. We believe that effective cybersecurity shouldn't be a luxury reserved for large enterprises – it should be available to every organization that depends on digital infrastructure.

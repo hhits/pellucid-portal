@@ -11,11 +11,11 @@ interface SEOProps {
 }
 
 const SEO: React.FC<SEOProps> = ({
-  title = "InfraWatch | Startup Cybersecurity, Infrastructure Protection, and Investor-ready Security",
-  description = "InfraWatch provides investor-ready cybersecurity for startups and SMBs with rapid deployment, continuous monitoring, threat detection, and compliance-ready risk intelligence.",
+  title = "Pellucid | Startup Cybersecurity, Infrastructure Protection, and Investor-ready Security",
+  description = "Pellucid provides investor-ready cybersecurity for startups and SMBs with rapid deployment, continuous monitoring, threat detection, and compliance-ready risk intelligence.",
   keywords = "startup cybersecurity, SMB security, investor-ready security, infrastructure protection, threat intelligence, compliance automation, security monitoring",
-  image = "https://infrawatch.it.com/og-image.png",
-  url = "https://infrawatch.it.com/",
+  image = "https://pellucid.app/og-image.png",
+  url = "https://pellucid.app/",
   type = "website"
 }) => {
   React.useEffect(() => {

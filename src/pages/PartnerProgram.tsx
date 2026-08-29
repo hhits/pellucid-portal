@@ -67,7 +67,7 @@ const PartnerProgram = () => {
               Partner Program
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Join the InfraWatch Partner Program and help organizations worldwide strengthen their cybersecurity posture while growing your business.
+              Join the Pellucid Partner Program and help organizations worldwide strengthen their cybersecurity posture while growing your business.
             </p>
           </div>
 
@@ -130,7 +130,7 @@ const PartnerProgram = () => {
           </div>
 
           <div className="bg-white rounded-xl p-8 shadow-lg mb-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Why Partner with InfraWatch?</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Why Partner with Pellucid?</h2>
             <div className="grid md:grid-cols-2 gap-8">
               <div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Business Benefits</h3>
@@ -159,7 +159,7 @@ const PartnerProgram = () => {
           <div className="text-center">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Ready to Partner with Us?</h2>
             <p className="text-gray-600 mb-8">
-              Join hundreds of partners worldwide who are growing their business with InfraWatch.
+              Join hundreds of partners worldwide who are growing their business with Pellucid.
             </p>
             <Button 
               onClick={handleJoinProgram}
