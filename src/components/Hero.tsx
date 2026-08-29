@@ -12,7 +12,7 @@ const Hero = () => {
   }, []);
 
   const handleStartTrial = () => {
-    window.location.href = `${import.meta.env.VITE_APP_URL || "https://app.infrawatch.ai"}/#/signup`;
+    window.location.href = `${import.meta.env.VITE_APP_URL || "https://app.pellucid.app"}/#/signup`;
   };
 
   const handleWatchDemo = () => {
@@ -45,7 +45,7 @@ const Hero = () => {
             </h1>
 
             <p className="text-xl text-slate-300 leading-relaxed max-w-xl">
-              InfraWatch delivers high-impact infrastructure security, fast deployment, and pitch-ready risk intelligence for small businesses and startups.
+              Pellucid delivers high-impact infrastructure security, fast deployment, and pitch-ready risk intelligence for small businesses and startups.
             </p>
 
             <div className={`flex flex-col sm:flex-row gap-4 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>

@@ -31,7 +31,7 @@ const StartupMomentum = () => {
             Security that fuels your product, your pitch, and your next fundraise.
           </h2>
           <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            InfraWatch blends startup speed with enterprise-grade protection, so your team can focus on scaling while your infrastructure stays secure.
+            Pellucid blends startup speed with enterprise-grade protection, so your team can focus on scaling while your infrastructure stays secure.
           </p>
         </div>
 

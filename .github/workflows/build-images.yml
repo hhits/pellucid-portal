@@ -2,8 +2,8 @@ name: Build & publish image
 
 # Builds the portal's static site image on merge to master, scans it with
 # Trivy, and only pushes to GHCR if the scan passes -- a vulnerable image
-# never reaches the tag scripts/deploy-portal.sh (infrawatch-observe) pulls
-# from. Mirrors infrawatch-observe's own build-images.yml pattern, since a
+# never reaches the tag scripts/deploy-portal.sh (pellucid) pulls
+# from. Mirrors pellucid's own build-images.yml pattern, since a
 # local `docker push` from a dev machine needs GHCR write:packages scope
 # this session's own gh token doesn't have.
 

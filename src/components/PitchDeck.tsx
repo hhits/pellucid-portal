@@ -37,7 +37,7 @@ const PitchDeck = () => {
             The cybersecurity pitch deck your investors want to see.
           </h2>
           <p className="text-lg text-slate-300 sm:text-xl">
-            InfraWatch turns security into a business advantage with clear risk insights, rapid deployment, and growth-stage operations.
+            Pellucid turns security into a business advantage with clear risk insights, rapid deployment, and growth-stage operations.
           </p>
         </div>
 

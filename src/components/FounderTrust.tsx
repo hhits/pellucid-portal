@@ -20,10 +20,10 @@ const FounderTrust = () => {
             </div>
             <div>
               <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-                Founders trust InfraWatch to protect their launch, growth, and investor narrative.
+                Founders trust Pellucid to protect their launch, growth, and investor narrative.
               </h2>
               <p className="mt-6 text-lg text-slate-300 max-w-3xl leading-relaxed">
-                From early product market fit to scaling across cloud environments, InfraWatch gives startups the confidence to move fast while keeping investor-grade security controls in place.
+                From early product market fit to scaling across cloud environments, Pellucid gives startups the confidence to move fast while keeping investor-grade security controls in place.
               </p>
             </div>
 
@@ -47,7 +47,7 @@ const FounderTrust = () => {
               </div>
             </div>
             <p className="text-slate-300 leading-relaxed text-lg">
-              "InfraWatch helped us move from zero visibility to investor-ready security reporting in under a week. Their automated protection and compliance insights have been a game changer for our board conversations."
+              "Pellucid helped us move from zero visibility to investor-ready security reporting in under a week. Their automated protection and compliance insights have been a game changer for our board conversations."
             </p>
             <div className="mt-8">
               <p className="text-sm uppercase tracking-[0.2em] text-slate-500">Key outcomes</p>

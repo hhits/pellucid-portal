@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import PitchDeck from "@/components/PitchDeck";
 import StartupMomentum from "@/components/StartupMomentum";
-import WhyChooseInfraWatch from "@/components/WhyChooseInfraWatch";
+import WhyChoosePellucid from "@/components/WhyChoosePellucid";
 import FounderTrust from "@/components/FounderTrust";
 import Services from "@/components/Services";
 import Stats from "@/components/Stats";
@@ -66,7 +66,7 @@ const Index = () => {
         <StartupMomentum />
       </section>
       <section id="why" className={`transition-all duration-1000 delay-400 ${sectionsVisible.why ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-        <WhyChooseInfraWatch />
+        <WhyChoosePellucid />
       </section>
       <section id="trust" className={`transition-all duration-1000 delay-500 ${sectionsVisible.trust ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <FounderTrust />

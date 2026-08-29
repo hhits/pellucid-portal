@@ -1,4 +1,4 @@
-# AI Agent Instructions for `infrawatch-portal`
+# AI Agent Instructions for `pellucid-portal`
 
 ## Purpose
 This project is a Vite + React + TypeScript landing site built with Shadcn UI components and Tailwind CSS. AI agents should focus on frontend UI, routing, and content updates rather than backend service logic.

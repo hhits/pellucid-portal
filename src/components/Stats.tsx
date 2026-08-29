@@ -86,7 +86,7 @@ const Stats = () => {
             Trusted by Security Leaders Worldwide
           </h2>
           <p className="text-blue-200 text-lg max-w-2xl mx-auto">
-            Join thousands of organizations protecting their digital infrastructure with InfraWatch
+            Join thousands of organizations protecting their digital infrastructure with Pellucid
           </p>
         </div>
 

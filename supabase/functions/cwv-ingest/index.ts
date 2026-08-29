@@ -39,9 +39,9 @@ async function sendAlertEmail(metric: z.infer<typeof MetricSchema>, recipients: 
     return;
   }
 
-  const subject = `InfraWatch CWV alert: ${metric.name} is ${metric.rating}`;
+  const subject = `Pellucid CWV alert: ${metric.name} is ${metric.rating}`;
   const body = `
-A Core Web Vitals threshold was crossed on InfraWatch.
+A Core Web Vitals threshold was crossed on Pellucid.
 
 Metric: ${metric.name}
 Rating: ${metric.rating}
@@ -63,7 +63,7 @@ Thresholds:
       "X-Connection-Api-Key": resendKey,
     },
     body: JSON.stringify({
-      from: `InfraWatch Alerts <${fromEmail}>`,
+      from: `Pellucid Alerts <${fromEmail}>`,
       to: recipients,
       subject,
       text: body,

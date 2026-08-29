@@ -140,7 +140,7 @@ const Contact = () => {
                     <Mail className="h-6 w-6 text-blue-600 mr-3" />
                     <h3 className="text-lg font-semibold text-gray-900">Email Us</h3>
                   </div>
-                  <p className="text-gray-600">security@infrawatch.it.com</p>
+                  <p className="text-gray-600">security@pellucid.app</p>
                 </CardContent>
               </Card>
 
