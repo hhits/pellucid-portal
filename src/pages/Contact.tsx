@@ -4,13 +4,42 @@ import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import PageShell from "@/components/PageShell";
+import { toast } from "sonner";
+
+const CONTACT_EMAIL = "security@pellucid.app";
 
 const Contact = () => {
   const navigate = useNavigate();
-  const handleSubmit = (e: React.FormEvent) => {
+
+  // There's no contact-form backend endpoint in this deployment yet (the
+  // control plane's CORS is closed by default -- see app/core/config.py --
+  // so a direct fetch() from this origin would just fail silently). Rather
+  // than leave the form as a no-op, this opens the visitor's own mail
+  // client pre-filled with what they entered, using the real support
+  // address already published on this page.
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Handle form submission
-    console.log("Contact form submitted");
+    const form = new FormData(e.currentTarget);
+    const firstName = form.get("firstName") as string;
+    const lastName = form.get("lastName") as string;
+    const email = form.get("email") as string;
+    const company = form.get("company") as string;
+    const subject = form.get("subject") as string;
+    const message = form.get("message") as string;
+
+    const subjectLine = subject ? `Pellucid contact form: ${subject}` : "Pellucid contact form";
+    const bodyLines = [
+      `Name: ${firstName} ${lastName}`,
+      `Email: ${email}`,
+      company ? `Company: ${company}` : null,
+      "",
+      message,
+    ].filter((line) => line !== null);
+
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+    window.location.href = mailto;
+    toast.success("Opening your email client to send this to our team.");
+    e.currentTarget.reset();
   };
 
   return (
@@ -50,6 +79,7 @@ const Contact = () => {
                         <input
                           type="text"
                           id="firstName"
+                          name="firstName"
                           className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                           required
                         />
@@ -61,12 +91,13 @@ const Contact = () => {
                         <input
                           type="text"
                           id="lastName"
+                          name="lastName"
                           className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                           required
                         />
                       </div>
                     </div>
-                    
+
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
@@ -75,6 +106,7 @@ const Contact = () => {
                         <input
                           type="email"
                           id="email"
+                          name="email"
                           className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                           required
                         />
@@ -86,6 +118,7 @@ const Contact = () => {
                         <input
                           type="text"
                           id="company"
+                          name="company"
                           className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                         />
                       </div>
@@ -97,6 +130,7 @@ const Contact = () => {
                       </label>
                       <select
                         id="subject"
+                        name="subject"
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                         required
                       >
@@ -115,6 +149,7 @@ const Contact = () => {
                       </label>
                       <textarea
                         id="message"
+                        name="message"
                         rows={6}
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                         placeholder="Tell us about your security needs..."
@@ -140,7 +175,7 @@ const Contact = () => {
                     <Mail className="h-6 w-6 text-cyan-600 mr-3" />
                     <h3 className="text-lg font-semibold text-gray-900">Email Us</h3>
                   </div>
-                  <p className="text-gray-600">security@pellucid.app</p>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-gray-600 hover:text-cyan-600 transition-colors">{CONTACT_EMAIL}</a>
                 </CardContent>
               </Card>
 
@@ -150,7 +185,7 @@ const Contact = () => {
                     <Phone className="h-6 w-6 text-cyan-600 mr-3" />
                     <h3 className="text-lg font-semibold text-gray-900">Call Us</h3>
                   </div>
-                  <p className="text-gray-600">+1 (650) 713-8630</p>
+                  <a href="tel:+16507138630" className="text-gray-600 hover:text-cyan-600 transition-colors">+1 (650) 713-8630</a>
                 </CardContent>
               </Card>
 

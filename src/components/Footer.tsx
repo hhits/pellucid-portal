@@ -22,11 +22,11 @@ const Footer = () => {
             <div className="space-y-2">
               <div className="flex items-center space-x-2 text-sm text-slate-400">
                 <Mail className="h-4 w-4 text-cyan-400" />
-                <span>security@pellucid.app</span>
+                <a href="mailto:security@pellucid.app" className="hover:text-cyan-400 transition-colors">security@pellucid.app</a>
               </div>
               <div className="flex items-center space-x-2 text-sm text-slate-400">
                 <Phone className="h-4 w-4 text-cyan-400" />
-                <span>+1 (650) 713-8630</span>
+                <a href="tel:+16507138630" className="hover:text-cyan-400 transition-colors">+1 (650) 713-8630</a>
               </div>
               <div className="flex items-center space-x-2 text-sm text-slate-400">
                 <MapPin className="h-4 w-4 text-cyan-400" />
@@ -77,9 +77,9 @@ const Footer = () => {
               © {new Date().getFullYear()} Pellucid by H&H IT Solutions. All rights reserved.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
-              <a href="#" className="text-slate-500 hover:text-cyan-400 transition-colors text-sm">Privacy Policy</a>
-              <a href="#" className="text-slate-500 hover:text-cyan-400 transition-colors text-sm">Terms of Service</a>
-              <a href="#" className="text-slate-500 hover:text-cyan-400 transition-colors text-sm">Cookie Policy</a>
+              <Link to="/privacy-policy" className="text-slate-500 hover:text-cyan-400 transition-colors text-sm">Privacy Policy</Link>
+              <Link to="/terms-of-service" className="text-slate-500 hover:text-cyan-400 transition-colors text-sm">Terms of Service</Link>
+              <Link to="/cookie-policy" className="text-slate-500 hover:text-cyan-400 transition-colors text-sm">Cookie Policy</Link>
             </div>
           </div>
         </div>

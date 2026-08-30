@@ -1,83 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://pellucid-portal.lovable.app/</loc>
+    <loc>https://pellucid.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/vulnerability-management</loc>
+    <loc>https://pellucid.app/vulnerability-management</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/security-monitoring</loc>
+    <loc>https://pellucid.app/security-monitoring</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/threat-intelligence</loc>
+    <loc>https://pellucid.app/threat-intelligence</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/asset-discovery</loc>
+    <loc>https://pellucid.app/asset-discovery</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/cloud-security</loc>
+    <loc>https://pellucid.app/cloud-security</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/incident-response</loc>
+    <loc>https://pellucid.app/incident-response</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/enterprise-security</loc>
+    <loc>https://pellucid.app/enterprise-security</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/smb-protection</loc>
+    <loc>https://pellucid.app/smb-protection</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/cloud-native-security</loc>
+    <loc>https://pellucid.app/cloud-native-security</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/compliance-management</loc>
+    <loc>https://pellucid.app/compliance-management</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/about-us</loc>
+    <loc>https://pellucid.app/about-us</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/careers</loc>
+    <loc>https://pellucid.app/careers</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/news-events</loc>
+    <loc>https://pellucid.app/news-events</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/partner-program</loc>
+    <loc>https://pellucid.app/partner-program</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://pellucid-portal.lovable.app/contact</loc>
+    <loc>https://pellucid.app/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pellucid.app/privacy-policy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://pellucid.app/terms-of-service</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://pellucid.app/cookie-policy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

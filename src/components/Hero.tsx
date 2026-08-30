@@ -3,9 +3,11 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Play, ShieldCheck } from "lucide-react";
 import Logo from "@/components/Logo";
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     setIsVisible(true);
@@ -15,8 +17,12 @@ const Hero = () => {
     window.location.href = `${import.meta.env.VITE_APP_URL || "https://app.pellucid.app"}/#/signup`;
   };
 
+  // No demo video/recording exists anywhere in this repo -- rather than
+  // link to a fabricated asset, this scrolls to the real product-capability
+  // section (id="services") using the same navigate("/#id") + ScrollToHash
+  // pattern every other in-page CTA on this site already relies on.
   const handleWatchDemo = () => {
-    console.log("Watch demo clicked");
+    navigate("/#services");
   };
 
   return (

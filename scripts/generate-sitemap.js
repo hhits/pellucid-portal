@@ -1,7 +1,7 @@
 import { writeFileSync } from "fs"
 import { resolve } from "path"
 
-const BASE_URL = "https://pellucid-portal.lovable.app"
+const BASE_URL = "https://pellucid.app"
 
 const entries = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
@@ -20,6 +20,9 @@ const entries = [
   { path: "/news-events", changefreq: "weekly", priority: "0.6" },
   { path: "/partner-program", changefreq: "monthly", priority: "0.6" },
   { path: "/contact", changefreq: "monthly", priority: "0.7" },
+  { path: "/privacy-policy", changefreq: "yearly", priority: "0.3" },
+  { path: "/terms-of-service", changefreq: "yearly", priority: "0.3" },
+  { path: "/cookie-policy", changefreq: "yearly", priority: "0.3" },
 ]
 
 function generateSitemap(entries) {
