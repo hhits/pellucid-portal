@@ -1,13 +1,13 @@
 
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ArrowRight, Play, ShieldCheck } from "lucide-react";
 import Logo from "@/components/Logo";
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const navigate = useNavigate();
+  const [demoOpen, setDemoOpen] = useState(false);
 
   useEffect(() => {
     setIsVisible(true);
@@ -17,12 +17,11 @@ const Hero = () => {
     window.location.href = `${import.meta.env.VITE_APP_URL || "https://app.pellucid.app"}/#/signup`;
   };
 
-  // No demo video/recording exists anywhere in this repo -- rather than
-  // link to a fabricated asset, this scrolls to the real product-capability
-  // section (id="services") using the same navigate("/#id") + ScrollToHash
-  // pattern every other in-page CTA on this site already relies on.
+  // demo.mp4 is a real screen recording of the live product (signup through
+  // a genuine threat-intel detection) -- see the repo's own tooling notes
+  // for how it was produced. Not a mocked/staged UI.
   const handleWatchDemo = () => {
-    navigate("/#services");
+    setDemoOpen(true);
   };
 
   return (
@@ -124,6 +123,20 @@ const Hero = () => {
           </div>
         </div>
       </div>
+
+      <Dialog open={demoOpen} onOpenChange={setDemoOpen}>
+        <DialogContent className="max-w-4xl border-white/10 bg-slate-950 p-2">
+          <video
+            src="/demo.mp4"
+            controls
+            autoPlay
+            className="w-full rounded-md"
+          >
+            Your browser doesn't support inline video -- download it directly at{" "}
+            <a href="/demo.mp4">/demo.mp4</a>.
+          </video>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };

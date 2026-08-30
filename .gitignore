@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# raw scripts/record-demo.mjs output -- ffmpeg-convert to public/demo.mp4
+# by hand, don't commit the source recording
+/out/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
