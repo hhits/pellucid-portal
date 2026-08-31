@@ -4,9 +4,7 @@ import Hero from "@/components/Hero";
 import PitchDeck from "@/components/PitchDeck";
 import StartupMomentum from "@/components/StartupMomentum";
 import WhyChoosePellucid from "@/components/WhyChoosePellucid";
-import FounderTrust from "@/components/FounderTrust";
 import Services from "@/components/Services";
-import Stats from "@/components/Stats";
 import Solutions from "@/components/Solutions";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -18,7 +16,6 @@ const Index = () => {
     pitch: false,
     momentum: false,
     why: false,
-    trust: false,
     services: false,
     solutions: false,
     contact: false
@@ -43,7 +40,7 @@ const Index = () => {
     }, observerOptions);
 
     // Observe sections with IDs
-    const sectionsToObserve = ['pitch', 'momentum', 'why', 'trust', 'services', 'solutions', 'contact'];
+    const sectionsToObserve = ['pitch', 'momentum', 'why', 'services', 'solutions', 'contact'];
     sectionsToObserve.forEach(sectionId => {
       const element = document.getElementById(sectionId);
       if (element) {
@@ -68,12 +65,7 @@ const Index = () => {
       <section id="why" className={`transition-all duration-1000 delay-400 ${sectionsVisible.why ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <WhyChoosePellucid />
       </section>
-      <section id="trust" className={`transition-all duration-1000 delay-500 ${sectionsVisible.trust ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-        <FounderTrust />
-      </section>
-      <Stats />
-
-      <div 
+      <div
         id="services" 
         className={`transition-all duration-1000 ${sectionsVisible.services ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
       >

@@ -11,7 +11,9 @@ import Careers from "./pages/Careers";
 import NewsEvents from "./pages/NewsEvents";
 import PartnerProgram from "./pages/PartnerProgram";
 import Contact from "./pages/Contact";
-import LegalPlaceholder from "./pages/LegalPlaceholder";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+import CookiePolicy from "./pages/CookiePolicy";
 import SectionPage from "@/components/SectionPage";
 import { platformPages, solutionPages } from "@/lib/siteConfig";
 import ScrollToHash from "@/components/ScrollToHash";
@@ -41,9 +43,9 @@ const App = () => (
           <Route path="/news-events" element={<NewsEvents />} />
           <Route path="/partner-program" element={<PartnerProgram />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/privacy-policy" element={<LegalPlaceholder title="Privacy Policy" />} />
-          <Route path="/terms-of-service" element={<LegalPlaceholder title="Terms of Service" />} />
-          <Route path="/cookie-policy" element={<LegalPlaceholder title="Cookie Policy" />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/cookie-policy" element={<CookiePolicy />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
