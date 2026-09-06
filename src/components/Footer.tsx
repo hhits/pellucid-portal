@@ -1,7 +1,7 @@
 import { Mail, Phone, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
-import { companyPages } from "@/lib/siteConfig";
+import { companyPages, footerPlatformLinks, footerSolutionLinks } from "@/lib/siteConfig";
 
 const Footer = () => {
   return (
@@ -51,22 +51,26 @@ const Footer = () => {
           <div>
             <h3 className="text-xs font-mono uppercase tracking-widest text-slate-500 mb-4">Solutions</h3>
             <ul className="space-y-2 text-slate-400">
-              <li><a href="/enterprise-security" className="hover:text-cyan-400 transition-colors">Enterprise Security</a></li>
-              <li><a href="/smb-protection" className="hover:text-cyan-400 transition-colors">SMB Protection</a></li>
-              <li><a href="/cloud-native-security" className="hover:text-cyan-400 transition-colors">Cloud-Native Security</a></li>
-              <li><a href="/compliance-management" className="hover:text-cyan-400 transition-colors">Compliance Management</a></li>
-              <li><a href="/incident-response" className="hover:text-cyan-400 transition-colors">Incident Response</a></li>
+              {footerSolutionLinks.map((link) => (
+                <li key={link.path}>
+                  <a href={link.path} className="hover:text-cyan-400 transition-colors">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h3 className="text-xs font-mono uppercase tracking-widest text-slate-500 mb-4">Platform</h3>
             <ul className="space-y-2 text-slate-400">
-              <li><a href="/vulnerability-management" className="hover:text-cyan-400 transition-colors">Vulnerability Management</a></li>
-              <li><a href="/security-monitoring" className="hover:text-cyan-400 transition-colors">Security Monitoring</a></li>
-              <li><a href="/threat-intelligence" className="hover:text-cyan-400 transition-colors">Threat Intelligence</a></li>
-              <li><a href="/asset-discovery" className="hover:text-cyan-400 transition-colors">Asset Discovery</a></li>
-              <li><a href="/cloud-security" className="hover:text-cyan-400 transition-colors">Cloud Security</a></li>
+              {footerPlatformLinks.map((link) => (
+                <li key={link.path}>
+                  <a href={link.path} className="hover:text-cyan-400 transition-colors">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

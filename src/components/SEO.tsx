@@ -10,14 +10,14 @@ interface SEOProps {
   type?: string;
 }
 
-const SEO: React.FC<SEOProps> = ({
+function SEO({
   title = "Pellucid | Startup Cybersecurity, Infrastructure Protection, and Investor-ready Security",
   description = "Pellucid provides investor-ready cybersecurity for startups and SMBs with rapid deployment, continuous monitoring, threat detection, and compliance-ready risk intelligence.",
   keywords = "startup cybersecurity, SMB security, investor-ready security, infrastructure protection, threat intelligence, compliance automation, security monitoring",
   image = "https://pellucid.app/og-image.png",
   url = "https://pellucid.app/",
   type = "website"
-}) => {
+}: SEOProps) {
   React.useEffect(() => {
     // Update document title
     document.title = title;
@@ -84,6 +84,8 @@ const SEO: React.FC<SEOProps> = ({
   }, [title, description, keywords, image, url, type]);
 
   return null;
-};
+}
 
+// This component intentionally renders no JSX; it updates document metadata as a side effect.
+// eslint-disable-next-line react-refresh/only-export-components
 export default SEO;
