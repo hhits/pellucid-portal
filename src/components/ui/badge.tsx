@@ -1,4 +1,5 @@
 import * as React from "react"
+/* eslint-disable react-refresh/only-export-components -- preserve the shadcn variant API */
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -33,4 +34,4 @@ function Badge({ className, variant, ...props }: BadgeProps) {
   )
 }
 
-export { Badge }
+export { Badge, badgeVariants }

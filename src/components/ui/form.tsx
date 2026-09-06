@@ -1,4 +1,5 @@
 import * as React from "react"
+/* eslint-disable react-refresh/only-export-components -- preserve the established form hook API */
 import * as LabelPrimitive from "@radix-ui/react-label"
 import { Slot } from "@radix-ui/react-slot"
 import {
@@ -165,6 +166,7 @@ const FormMessage = React.forwardRef<
 FormMessage.displayName = "FormMessage"
 
 export {
+  useFormField,
   Form,
   FormItem,
   FormLabel,

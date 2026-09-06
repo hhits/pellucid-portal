@@ -552,13 +552,7 @@ export const companyPages: NavLink[] = [
 ];
 
 export const footerPlatformLinks = platformPages.map((page) => ({ label: page.name, path: page.path }));
-export const footerSolutionLinks = [
-  { label: "Enterprise Security", path: "/enterprise-security" },
-  { label: "SMB Protection", path: "/smb-protection" },
-  { label: "Cloud-Native Security", path: "/cloud-native-security" },
-  { label: "Compliance Management", path: "/compliance-management" },
-  { label: "Incident Response", path: "/incident-response" },
-];
+export const footerSolutionLinks = solutionPages.map((page) => ({ label: page.name, path: page.path }));
 
 export const platformNavLinks = platformPages.map((page) => ({ label: page.name, path: page.path }));
 export const solutionNavLinks = solutionPages.map((page) => ({ label: page.name, path: page.path }));
