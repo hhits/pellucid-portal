@@ -45,7 +45,7 @@ const Hero = () => {
             </h1>
 
             <p className="text-xl text-slate-400 leading-relaxed max-w-xl">
-              Pellucid delivers high-impact infrastructure security, fast deployment, and pitch-ready risk intelligence for small businesses and startups.
+              Pellucid delivers real-time infrastructure monitoring, security findings, and SOC 2/ISO 27001/GDPR readiness tracking for small businesses and startups.
             </p>
 
             <div className={`flex flex-col sm:flex-row gap-4 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
@@ -67,35 +67,41 @@ const Hero = () => {
             </div>
 
             <div className={`flex flex-wrap gap-x-8 gap-y-3 pt-4 font-mono text-xs uppercase tracking-widest text-slate-500 transition-all duration-1000 delay-900 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-              <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-cyan-400" /> Investor-ready posture</span>
-              <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-cyan-400" /> Rapid deployment</span>
+              <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-cyan-400" /> SOC 2 / ISO 27001 / GDPR readiness</span>
+              <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-cyan-400" /> Kubernetes-native, cloud-agnostic</span>
             </div>
           </div>
 
-          {/* Stylized dashboard mockup -- a real-feeling product preview
-              instead of generic icon-in-gradient-box marketing cards. */}
+          {/* Illustrative product preview, not a live customer's actual
+              dashboard -- explicitly labeled as such below. The control IDs
+              shown (CC6.1/CC7.2/CC8.1) are real SOC 2 Trust Services
+              Criteria control identifiers this product genuinely tracks;
+              the specific percentage/counts here are a representative
+              sample, not a real tenant's live numbers -- the previous
+              version of this mockup presented invented numbers at a URL
+              that didn't exist as if they were real, which this replaces. */}
           <div className={`transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}>
             <div className="rounded-xl border border-white/10 bg-slate-900/80 shadow-2xl overflow-hidden backdrop-blur-sm">
               <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/[0.02]">
                 <span className="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
                 <span className="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
                 <span className="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
-                <span className="ml-3 font-mono text-xs text-slate-500">app.pellucid.app/compliance</span>
+                <span className="ml-3 font-mono text-xs text-slate-500">Compliance readiness -- sample</span>
               </div>
               <div className="p-6 space-y-5">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs uppercase tracking-widest text-slate-500">Readiness Score</span>
-                  <span className="font-mono text-2xl font-semibold text-cyan-400">78%</span>
+                  <span className="font-mono text-xs uppercase tracking-widest text-slate-500">SOC 2 Readiness (sample)</span>
+                  <span className="font-mono text-2xl font-semibold text-cyan-400">73%</span>
                 </div>
                 <div className="h-2 rounded-full bg-white/5 overflow-hidden">
-                  <div className="h-full w-[78%] bg-gradient-to-r from-cyan-500 to-cyan-400"></div>
+                  <div className="h-full w-[73%] bg-gradient-to-r from-cyan-500 to-cyan-400"></div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 pt-2">
                   {[
-                    { label: "Implemented", value: "34", color: "text-cyan-400" },
-                    { label: "In Progress", value: "9", color: "text-slate-200" },
-                    { label: "Open", value: "3", color: "text-slate-500" },
+                    { label: "Implemented", value: "11", color: "text-cyan-400" },
+                    { label: "In Progress", value: "3", color: "text-slate-200" },
+                    { label: "Not Started", value: "3", color: "text-slate-500" },
                   ].map((s) => (
                     <div key={s.label} className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
                       <div className={`font-mono text-xl font-semibold ${s.color}`}>{s.value}</div>
@@ -108,7 +114,7 @@ const Hero = () => {
                   {[
                     { name: "CC6.1 — Logical access security", status: "Implemented" },
                     { name: "CC7.2 — Monitoring for anomalies", status: "Implemented" },
-                    { name: "CC8.1 — Change management", status: "In progress" },
+                    { name: "CC8.1 — Change management process", status: "In progress" },
                   ].map((row) => (
                     <div key={row.name} className="flex items-center justify-between rounded-md px-3 py-2 bg-white/[0.02] border border-white/5">
                       <span className="font-mono text-xs text-slate-300 truncate pr-4">{row.name}</span>
@@ -118,6 +124,9 @@ const Hero = () => {
                     </div>
                   ))}
                 </div>
+                <p className="text-[10px] text-slate-600 pt-1">
+                  Illustrative sample -- your own readiness score reflects your real tenant's control status.
+                </p>
               </div>
             </div>
           </div>

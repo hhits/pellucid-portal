@@ -159,7 +159,7 @@ const PartnerProgram = () => {
           <div className="text-center">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Ready to Partner with Us?</h2>
             <p className="text-gray-600 mb-8">
-              Join hundreds of partners worldwide who are growing their business with Pellucid.
+              Grow your business alongside Pellucid as one of our early partners.
             </p>
             <Button 
               onClick={handleJoinProgram}

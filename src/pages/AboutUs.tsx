@@ -74,8 +74,8 @@ const AboutUs = () => {
               <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Award className="h-8 w-8 text-green-600" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Industry Recognition</h3>
-              <p className="text-gray-600">Award-winning solutions trusted by organizations worldwide</p>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Built for the Long Run</h3>
+              <p className="text-gray-600">We run Pellucid on our own infrastructure, every day</p>
             </div>
 
             <div className="text-center">
