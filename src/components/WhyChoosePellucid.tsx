@@ -16,7 +16,7 @@ const WhyChoosePellucid = () => {
     {
       icon: Clock3,
       title: "Operational Confidence",
-      description: "Continuous monitoring, scoped automated response, and governance-grade controls that scale with your product.",
+      description: "Continuous monitoring, scoped automated response, and a full audit trail on every action -- that scales with your product.",
     }
   ];
 

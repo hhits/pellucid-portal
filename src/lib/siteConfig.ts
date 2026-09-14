@@ -74,31 +74,38 @@ export const sectionLinks = [
   { label: "Pitch", id: "pitch" },
   { label: "Momentum", id: "momentum" },
   { label: "Why Pellucid", id: "why" },
-  { label: "Trust", id: "trust" },
   { label: "Solutions", id: "solutions" },
   { label: "Resources", id: "services" },
   { label: "Contact", id: "contact" },
 ];
 
+// Rewritten 2026-09-14 as part of a full marketing-vs-product audit --
+// every capability described below is checked against what's actually
+// built and (where noted) live-verified against the real deployed
+// product, not aspirational copy. See CLAUDE.md in the pellucid repo for
+// the underlying feature list this was audited against. The previous
+// version of this file described a much broader compliance/GRC + CSPM
+// platform (ML-powered detection, multi-cloud CSPM, auto asset discovery,
+// digital forensics) -- almost none of which exists in the real product.
 export const platformPages: SectionPageData[] = [
   createSectionPage(
     {
       path: "/vulnerability-management",
-      name: "Vulnerability Management",
+      name: "Threat Intelligence & Vulnerability Findings",
       description:
-        "Comprehensive vulnerability assessment with prioritized remediation guidance and compliance reporting to keep your infrastructure secure.",
+        "Real-time CVE and indicator-of-compromise correlation against your tracked infrastructure, plus a path to self-hosted scanning -- with honest compliance-evidence tracking, not a certification.",
       icon: Shield,
       iconBg: "bg-gradient-to-br from-blue-500 to-blue-600",
       cards: [
         createPageCard(
           CheckCircle,
-          "Automated Scanning",
-          "Continuous 24/7 vulnerability scanning across your entire infrastructure with minimal performance impact."
+          "Open Threat-Intel Feeds",
+          "Recent critical/high CVEs from NIST's NVD and malicious IPs/domains from ThreatFox, synced every 6 hours and correlated against your tracked asset IPs."
         ),
         createPageCard(
           Clock,
-          "Risk Prioritization",
-          "Intelligent risk scoring that prioritizes vulnerabilities based on your specific environment and business impact."
+          "Self-Hosted Scanning",
+          "An optional OpenVAS/GVM integration for organizations that want their own scanner -- today it covers the scanner's own self-scan path, with broader coverage as a roadmap item."
         ),
         createPageCard(
           FileText,
@@ -107,22 +114,21 @@ export const platformPages: SectionPageData[] = [
         ),
       ],
       details: [
-        createDetail("Advanced Scanning Capabilities", [
-          "Network and application vulnerability scanning",
-          "Container and cloud infrastructure assessment",
-          "Zero-day vulnerability detection",
-          "Configuration and patch management",
-          "Integration with CI/CD pipelines",
+        createDetail("What's real today", [
+          "NVD CVE feed (critical/high severity, synced every 6 hours)",
+          "ThreatFox indicator-of-compromise feed (malicious IPs/domains)",
+          "Asset-IP correlation against your own tracked inventory",
+          "Self-hosted OpenVAS/GVM scanner integration (narrow scope today)",
+          "SOC 2 / ISO 27001 / GDPR readiness scoring with evidence upload",
         ]),
-        createDetail("Intelligent Remediation", [
-          "AI-powered risk assessment",
-          "Automated patch deployment",
-          "Custom remediation workflows",
-          "Integration with ticketing systems",
-          "Progress tracking and analytics",
+        createDetail("Honest scope notes", [
+          "These are open, free-tier threat feeds -- not a proprietary premium intelligence service",
+          "No zero-day detection or automated patch deployment",
+          "General infrastructure scanning is a roadmap item, not shipped",
+          "Compliance tracking is readiness scoring, never a certification or audit",
         ]),
       ],
-      ctaLabel: "Get Started with Vulnerability Management",
+      ctaLabel: "Get Started with Threat Intelligence",
       ctaGradient: "from-blue-600 to-indigo-600",
     },
     { backHref: "/#services", backLabel: "Back to Platform" }
@@ -131,40 +137,38 @@ export const platformPages: SectionPageData[] = [
     {
       path: "/security-monitoring",
       name: "Security Monitoring",
-      description: "Real-time threat detection with advanced analytics and machine learning-powered insights.",
+      description: "Real-time infrastructure monitoring with statistical anomaly detection and scoped, safe automated response.",
       icon: Activity,
       iconBg: "bg-gradient-to-br from-indigo-500 to-indigo-600",
       cards: [
         createPageCard(
           Shield,
-          "24/7 Monitoring",
-          "Continuous infrastructure monitoring to detect suspicious behavior and anomalies in real time."
+          "Golden-Signal Monitoring",
+          "Request rate, error rate, and latency monitoring with metrics/logs/traces correlation, built on OpenTelemetry."
         ),
         createPageCard(
           AlertTriangle,
-          "Advanced Analytics",
-          "Machine learning-powered detection to reduce false positives and surface the highest-risk incidents."
+          "Statistical Anomaly Detection",
+          "Baseline-deviation alerting on golden signals -- a well-understood statistical technique, not a marketing claim of AI/ML."
         ),
         createPageCard(
           Eye,
-          "Proactive Alerts",
-          "Instant notifications and customizable alerting workflows for your security operations team."
+          "Scoped Automated Response",
+          "Automatic PagerDuty escalation and asset quarantine for critical alerts, plus a full audit trail -- deliberately narrow, no auto-patching or network changes."
         ),
       ],
       details: [
         createDetail("Monitoring Capabilities", [
-          "Real-time anomaly detection",
-          "Endpoint and network visibility",
-          "Threat correlation and prioritization",
-          "Alert orchestration",
-          "Historical incident analysis",
+          "Metrics, logs, and traces correlation (exemplars, derived fields, trace links)",
+          "Golden-signal (RED) dashboards per service",
+          "Statistical (3-sigma baseline) anomaly detection",
+          "Real-time alerting via Slack, PagerDuty, webhook, and email",
         ]),
         createDetail("Operational Intelligence", [
-          "Dashboard visibility",
-          "Custom alert policies",
-          "Incident tracking",
-          "SOC-friendly workflows",
-          "Executive reporting",
+          "A unified incident timeline merging deploys, findings, and alert history",
+          "Automatic PagerDuty trigger + asset quarantine for critical alerts",
+          "Full audit trail of every automated and manual response action",
+          "Dashboard visibility per tenant, embedded in your own portal",
         ]),
       ],
       ctaLabel: "Enable Security Monitoring",
@@ -176,40 +180,37 @@ export const platformPages: SectionPageData[] = [
     {
       path: "/threat-intelligence",
       name: "Threat Intelligence",
-      description: "Global threat intelligence feeds with custom analysis tailored to your infrastructure.",
+      description: "Open CVE and indicator-of-compromise feeds, correlated against your own tracked infrastructure -- refreshed every 6 hours.",
       icon: AlertTriangle,
       iconBg: "bg-gradient-to-br from-purple-500 to-purple-600",
       cards: [
         createPageCard(
           Shield,
-          "Threat Feeds",
-          "Integration with global intelligence sources for the latest indicators of compromise."
+          "NVD CVE Feed",
+          "Recent critical/high-severity CVEs pulled directly from NIST's National Vulnerability Database."
         ),
         createPageCard(
           Eye,
-          "Contextual Analysis",
-          "Tailored intelligence that matches your technology stack and threat profile."
+          "ThreatFox IOC Feed",
+          "Recently reported malicious IPs and domains from abuse.ch's ThreatFox project."
         ),
         createPageCard(
           Lock,
-          "Predictive Defense",
-          "Proactive alerts and recommendations to reduce exposure before attacks escalate."
+          "Asset Correlation",
+          "Your tracked asset inventory is checked against known-bad indicators automatically."
         ),
       ],
       details: [
-        createDetail("Intelligence Services", [
-          "Global indicator feeds",
-          "Tactical threat alerts",
-          "Custom attack analysis",
-          "Industry-specific reporting",
-          "Threat actor profiling",
+        createDetail("Intelligence Sources", [
+          "NIST NVD (CVE records, synced every 6 hours)",
+          "ThreatFox (abuse.ch) indicator-of-compromise feed",
+          "Both are free, open feeds -- not a proprietary or premium data source",
+          "1,400+ CVEs and 17,000+ indicators tracked as of this writing",
         ]),
-        createDetail("Security Integration", [
-          "Security orchestration",
-          "SIEM and XDR support",
-          "Automated response rules",
-          "Vulnerability correlation",
-          "Executive summaries",
+        createDetail("What this isn't", [
+          "Not a global/proprietary premium threat-intelligence service",
+          "No threat-actor profiling or predictive attack modeling",
+          "No SIEM/XDR integration today",
         ]),
       ],
       ctaLabel: "Explore Threat Intelligence",
@@ -220,45 +221,41 @@ export const platformPages: SectionPageData[] = [
   createSectionPage(
     {
       path: "/asset-discovery",
-      name: "Asset Discovery",
+      name: "Asset Inventory & Threat Correlation",
       description:
-        "Complete visibility across hybrid and multi-cloud environments with automated asset tracking and lifecycle management.",
+        "A tracked inventory of your infrastructure, automatically checked against live threat-intelligence feeds.",
       icon: Database,
       iconBg: "bg-gradient-to-br from-emerald-500 to-emerald-600",
       cards: [
         createPageCard(
-          Search,
-          "Auto-discovery",
-          "Automated discovery of all IT assets across your network, cloud, and hybrid environments."
-        ),
-        createPageCard(
           Database,
           "Asset Inventory",
-          "Comprehensive asset database with detailed information, dependencies, and security posture."
+          "A maintained inventory of hosts, IPs, and criticality -- the foundation both threat correlation and compliance evidence build on."
+        ),
+        createPageCard(
+          Search,
+          "Automatic Threat Correlation",
+          "Every tracked asset is checked against the live NVD/ThreatFox feeds for known-bad indicators."
         ),
         createPageCard(
           FileText,
-          "Lifecycle Management",
-          "Track asset lifecycle from deployment to decommission with automated change detection."
+          "Security Case Workflow",
+          "Findings and flagged assets flow into a real case-management workflow with an audit trail."
         ),
       ],
       details: [
-        createDetail("Discovery Capabilities", [
-          "Network scanning and enumeration",
-          "Cloud resource discovery",
-          "Container and microservice mapping",
-          "Shadow IT identification",
-          "IoT and OT device discovery",
+        createDetail("What's real today", [
+          "Manually maintained asset inventory (hostname, IP, OS, criticality)",
+          "Automatic correlation against threat-intel feeds",
+          "Security case and alert workflow tied to flagged assets",
         ]),
-        createDetail("Asset Management", [
-          "Real-time asset tracking",
-          "Dependency mapping",
-          "Configuration management",
-          "Compliance tracking",
-          "Risk assessment integration",
+        createDetail("Honest scope notes", [
+          "Asset entry is manual today -- there is no automated network/cloud discovery yet",
+          "No Shadow IT or IoT/OT device discovery",
+          "Auto-discovery is a roadmap item, not a shipped feature",
         ]),
       ],
-      ctaLabel: "Start Asset Discovery",
+      ctaLabel: "Start Tracking Assets",
       ctaGradient: "from-emerald-600 to-teal-600",
     },
     { backHref: "/#services", backLabel: "Back to Platform" }
@@ -266,45 +263,42 @@ export const platformPages: SectionPageData[] = [
   createSectionPage(
     {
       path: "/cloud-security",
-      name: "Cloud Security",
+      name: "Infrastructure Monitoring",
       description:
-        "Multi-cloud security posture management with configuration monitoring and compliance automation for modern cloud infrastructure.",
+        "Kubernetes-native, cloud-agnostic deployment -- runs on any cluster, plus on-prem VMware/vCenter monitoring. No cloud lock-in.",
       icon: Cloud,
       iconBg: "bg-gradient-to-br from-cyan-500 to-cyan-600",
       cards: [
         createPageCard(
           Cloud,
-          "Multi-cloud Support",
-          "Unified security management across AWS, Azure, Google Cloud, and hybrid environments."
+          "Kubernetes-Native",
+          "Deploys on any Kubernetes cluster -- kind, k3d, minikube, or a real production cluster. No cloud account required."
         ),
         createPageCard(
           Shield,
-          "CSPM",
-          "Cloud Security Posture Management with continuous configuration assessment and remediation."
+          "Cloud-Agnostic",
+          "No dependency on any single cloud provider's managed services -- runs the same way everywhere."
         ),
         createPageCard(
           Award,
-          "DevSecOps Integration",
-          "Seamless integration with DevOps workflows and CI/CD pipelines for security automation."
+          "On-Prem & VMware Monitoring",
+          "vCenter/VMware infrastructure monitoring for on-premises environments, alongside your Kubernetes workloads."
         ),
       ],
       details: [
-        createDetail("Security Capabilities", [
-          "Cloud workload protection",
-          "Container security scanning",
-          "API security monitoring",
-          "Data encryption management",
-          "Identity and access management",
+        createDetail("What's real today", [
+          "Deploys on any Kubernetes cluster via a single reproducible script",
+          "Cluster resource usage, node health, and workload dashboards",
+          "On-prem VMware/vCenter infrastructure monitoring",
+          "No cloud vendor lock-in -- self-hosted, cluster-agnostic",
         ]),
-        createDetail("Compliance & Governance", [
-          "Automated compliance monitoring",
-          "Policy enforcement",
-          "Resource governance",
-          "Cost optimization",
-          "Audit trail management",
+        createDetail("What this isn't", [
+          "Not multi-cloud security posture management (CSPM) across AWS/Azure/GCP",
+          "Not a container image or API-gateway vulnerability scanner",
+          "Not an infrastructure-as-code policy engine",
         ]),
       ],
-      ctaLabel: "Secure Your Cloud",
+      ctaLabel: "See Infrastructure Monitoring",
       ctaGradient: "from-cyan-600 to-blue-600",
     },
     { backHref: "/#services", backLabel: "Back to Platform" }
@@ -313,40 +307,38 @@ export const platformPages: SectionPageData[] = [
     {
       path: "/incident-response",
       name: "Incident Response",
-      description: "Automated incident response with forensic analysis and guided remediation workflows.",
+      description: "A unified timeline correlating deploys, findings, and alerts -- with scoped, safe automated response actions and a full audit trail.",
       icon: Lock,
       iconBg: "bg-gradient-to-br from-rose-500 to-rose-600",
       cards: [
         createPageCard(
           AlertTriangle,
-          "Automated Response",
-          "Rapid automated workflows to contain threats and reduce mean time to remediation."
+          "Automated PagerDuty Triggers",
+          "Critical security alerts automatically fire a PagerDuty incident when a routing key is configured."
         ),
         createPageCard(
           FileText,
-          "Digital Forensics",
-          "Comprehensive incident analysis and evidence collection for fast recovery."
+          "Asset Quarantine",
+          "A critical alert can automatically quarantine the asset it references -- a scoped, reversible action, fully logged."
         ),
         createPageCard(
           Shield,
-          "Playbook Automation",
-          "Built-in response playbooks to standardize and accelerate your security operations."
+          "Full Audit Trail",
+          "Every automated and manual response action is recorded, closing the loop for compliance evidence too."
         ),
       ],
       details: [
-        createDetail("Response Capabilities", [
-          "Automated incident workflows",
-          "Forensic data collection",
-          "Threat containment",
-          "Root cause analysis",
-          "Post-incident reporting",
+        createDetail("What's real today", [
+          "Incident timeline merging deploy markers, findings, and alert fire/resolve history",
+          "Automatic PagerDuty trigger for critical security alerts",
+          "Automatic asset quarantine for critical alerts",
+          "A scripted \"revoke this API key\" manual action",
+          "A full audit trail of every action, automated or manual",
         ]),
-        createDetail("Operational Readiness", [
-          "Response playbooks",
-          "Stakeholder communications",
-          "Compliance-assisted recovery",
-          "Cross-team collaboration",
-          "Continuous improvement",
+        createDetail("What this isn't", [
+          "No auto-patching or automated firewall/network changes",
+          "No digital forensics tooling",
+          "No broader playbook automation beyond the actions above",
         ]),
       ],
       ctaLabel: "Launch Incident Response",
@@ -362,40 +354,38 @@ export const solutionPages: SectionPageData[] = [
       path: "/enterprise-security",
       name: "Enterprise Security",
       description:
-        "Adaptive security solutions designed for large organizations with high compliance and threat detection requirements.",
+        "Multi-tenant infrastructure monitoring and compliance readiness for organizations managing several environments or business units.",
       icon: Shield,
       iconBg: "bg-gradient-to-br from-blue-600 to-indigo-600",
       cards: [
         createPageCard(
           Shield,
-          "Identity Protection",
-          "Enterprise-grade identity security with access controls and threat monitoring."
+          "Role-Based Access",
+          "Admin/editor/viewer roles per tenant, with per-tenant Grafana dashboard access."
         ),
         createPageCard(
           Lock,
-          "Governance",
-          "Policy-driven controls and compliance automation for complex environments."
+          "Compliance Readiness",
+          "SOC 2, ISO 27001, and GDPR readiness tracking with evidence collection, not a certification."
         ),
         createPageCard(
           Cloud,
-          "Hybrid Visibility",
-          "Security coverage across on-prem, cloud, and hybrid infrastructure."
+          "Kubernetes-Native",
+          "Self-hosted, cloud-agnostic infrastructure monitoring across every environment you run."
         ),
       ],
       details: [
         createDetail("Enterprise Capabilities", [
-          "Advanced threat detection",
-          "Compliance automation",
-          "Scalable deployment",
-          "Centralized security operations",
-          "Risk management dashboards",
+          "Statistical anomaly detection on golden signals",
+          "Compliance readiness tracking with evidence collection",
+          "Terraform provider for dashboards and alert rules as code",
+          "Per-tenant SSO via OIDC",
+          "Usage and cost analytics",
         ]),
         createDetail("Business Assurance", [
-          "Executive reporting",
-          "Incident readiness",
-          "Third-party integrations",
-          "Service-level controls",
-          "Continuous improvement",
+          "A unified incident timeline for internal reporting",
+          "Full audit trail on every automated response action",
+          "Slack, PagerDuty, webhook, and email alert routing",
         ]),
       ],
       ctaLabel: "Secure Your Enterprise",
@@ -408,40 +398,37 @@ export const solutionPages: SectionPageData[] = [
       path: "/smb-protection",
       name: "SMB Protection",
       description:
-        "Essential security solutions designed for small and medium businesses with streamlined management and cost-effective protection.",
+        "Essential infrastructure monitoring and security findings for small and medium businesses, with a self-serve setup and a free tier.",
       icon: Briefcase,
       iconBg: "bg-gradient-to-br from-emerald-500 to-emerald-600",
       cards: [
         createPageCard(
           DollarSign,
-          "Cost-Effective",
-          "Affordable security solutions that fit your budget without compromising on protection."
+          "Free to Start",
+          "A genuine free tier with real ingestion headroom -- no credit card required to try the full platform."
         ),
         createPageCard(
           Shield,
-          "Essential Security",
-          "Core security features including vulnerability scanning and threat monitoring."
+          "Essential Monitoring",
+          "Golden-signal dashboards, threat-intel correlation, and real-time alerting out of the box."
         ),
         createPageCard(
           Clock,
-          "Quick Setup",
-          "Easy deployment and management with minimal IT resources required."
+          "Self-Serve Setup",
+          "A single install command connects your infrastructure -- no sales call required to get started."
         ),
       ],
       details: [
         createDetail("Core Protection", [
-          "Essential vulnerability scanning",
-          "24/7 security monitoring",
-          "Basic compliance templates",
-          "Monthly security reports",
-          "Email security protection",
+          "Threat-intel correlation against your tracked assets",
+          "Real-time infrastructure monitoring",
+          "SOC 2 / ISO 27001 / GDPR readiness tracking",
+          "Self-serve signup and dashboard access",
         ]),
         createDetail("Support & Service", [
-          "Email & chat support",
-          "Self-service portal",
-          "Quick setup assistance",
-          "Basic training resources",
-          "Community support access",
+          "Email support",
+          "Self-service portal with usage visibility",
+          "Documented self-serve onboarding",
         ]),
       ],
       ctaLabel: "Start SMB Protection",
@@ -452,45 +439,42 @@ export const solutionPages: SectionPageData[] = [
   createSectionPage(
     {
       path: "/cloud-native-security",
-      name: "Cloud-Native Security",
+      name: "Kubernetes-Native Monitoring",
       description:
-        "Security architecture built for cloud-native applications and container platforms with automated protection and compliance.",
+        "Deploys directly on your Kubernetes cluster -- cluster resource usage, node health, and workload visibility, with no cloud lock-in.",
       icon: Cloud,
       iconBg: "bg-gradient-to-br from-slate-500 to-slate-700",
       cards: [
         createPageCard(
           Cloud,
-          "Container Security",
-          "Visibility and protection for containers, Kubernetes, and serverless workloads."
+          "Runs On Your Cluster",
+          "Deploys via a single script onto any Kubernetes cluster -- kind, k3d, minikube, or production."
         ),
         createPageCard(
           Shield,
-          "Runtime Protection",
-          "Continuous runtime defense against application-layer threats."
+          "Cluster Visibility",
+          "Node health, resource usage, and workload dashboards built on real cluster metrics."
         ),
         createPageCard(
           Target,
-          "DevSecOps Integration",
-          "Security checks baked into cloud-native build and deployment pipelines."
+          "Cloud-Agnostic",
+          "No dependency on any one cloud provider's managed services."
         ),
       ],
       details: [
-        createDetail("Cloud-Native Capabilities", [
-          "Kubernetes security",
-          "Container vulnerability scanning",
-          "API gateway protection",
-          "Infrastructure as code checks",
-          "Runtime policy enforcement",
+        createDetail("What's real today", [
+          "Kubernetes cluster deployment, cloud-agnostic",
+          "Node health and resource-usage dashboards",
+          "Kube-state-metrics-based workload visibility",
+          "Correlated metrics/logs/traces for workloads running on the cluster",
         ]),
-        createDetail("Developer-Friendly", [
-          "CI/CD integration",
-          "Automated security gates",
-          "Shift-left testing",
-          "Configuration drift detection",
-          "Developer collaboration tools",
+        createDetail("What this isn't", [
+          "Not a container image vulnerability scanner",
+          "Not an API-gateway or runtime policy enforcement product",
+          "Not an infrastructure-as-code security gate",
         ]),
       ],
-      ctaLabel: "Protect Cloud-Native Apps",
+      ctaLabel: "Monitor Your Cluster",
       ctaGradient: "from-slate-600 to-slate-800",
     },
     { backHref: "/#solutions", backLabel: "Back to Solutions" }
@@ -500,43 +484,40 @@ export const solutionPages: SectionPageData[] = [
       path: "/compliance-management",
       name: "Compliance Management",
       description:
-        "Compliance management solutions to streamline reporting, policy enforcement, and audit readiness.",
+        "Internal SOC 2, ISO 27001, and GDPR readiness tracking with evidence collection -- built to prepare you for an audit, not to replace one.",
       icon: FileText,
       iconBg: "bg-gradient-to-br from-teal-500 to-teal-600",
       cards: [
         createPageCard(
           FileText,
-          "Audit Ready",
-          "Automated compliance reports and audit-ready documentation for your security team."
+          "Control Tracking",
+          "SOC 2 (17 controls), ISO 27001 (16 controls), and GDPR (13 controls) readiness, tracked per tenant."
         ),
         createPageCard(
           Globe,
-          "Policy Enforcement",
-          "Centralized policy management across teams, cloud, and hybrid environments."
+          "Auto + Manual Assessment",
+          "Some controls are automatically checked against real platform state (RBAC in use, encryption in transit, alerting configured); others need manual evidence."
         ),
         createPageCard(
           Shield,
-          "Risk Controls",
-          "Continuous control monitoring to keep your compliance posture up to date."
+          "Evidence Collection",
+          "Upload and track evidence per control, building a real audit trail over time."
         ),
       ],
       details: [
         createDetail("Compliance Workflow", [
-          "Policy definition and enforcement",
-          "Continuous control monitoring",
-          "Automated reporting",
-          "Risk assessment dashboards",
-          "Audit trail management",
+          "Per-control status: not started, in progress, implemented, or not applicable",
+          "Auto-assessed controls upgrade automatically as your real setup changes",
+          "Evidence upload per control",
+          "Readiness percentage computed from real control status",
         ]),
-        createDetail("Governance Enablement", [
-          "Role-based controls",
-          "Evidence collection",
-          "Regulatory mapping",
-          "Stakeholder reporting",
-          "Continuous improvement",
+        createDetail("Honest scope", [
+          "This is an internal readiness tool -- it is not a certification or an audit",
+          "Covers SOC 2, ISO 27001, and GDPR only (not HIPAA or PCI-DSS)",
+          "A real external auditor is still required for actual certification",
         ]),
       ],
-      ctaLabel: "Start Compliance Management",
+      ctaLabel: "Start Compliance Tracking",
       ctaGradient: "from-teal-600 to-cyan-600",
     },
     { backHref: "/#solutions", backLabel: "Back to Solutions" }

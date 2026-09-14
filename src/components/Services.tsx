@@ -4,41 +4,43 @@ import { Button } from "@/components/ui/button";
 import { Scan, Activity, AlertTriangle, Database, Cloud, Lock, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
+// Kept in sync with src/lib/siteConfig.ts's platformPages -- both describe
+// the same six capabilities, so they must tell the same, honest story.
 const Services = () => {
   const services = [
     {
       icon: Scan,
-      title: "Vulnerability Management",
-      description: "Continuous vulnerability assessment with prioritized remediation guidance and compliance reporting.",
-      features: ["Automated scanning", "Risk prioritization", "Compliance reporting"],
+      title: "Threat Intelligence & Vulnerability Findings",
+      description: "Live CVE and indicator-of-compromise correlation against your tracked infrastructure, plus honest compliance-evidence tracking.",
+      features: ["NVD CVE feed", "ThreatFox IOC correlation", "Compliance evidence tracking"],
       path: "/vulnerability-management"
     },
     {
       icon: Activity,
       title: "Security Monitoring",
-      description: "Real-time threat detection with advanced analytics and machine learning-powered insights.",
-      features: ["24/7 monitoring", "Real-time alerts", "ML-powered detection"],
+      description: "Real-time infrastructure monitoring with statistical anomaly detection and scoped automated response.",
+      features: ["24/7 monitoring", "Real-time alerts", "Statistical anomaly detection"],
       path: "/security-monitoring"
     },
     {
       icon: AlertTriangle,
       title: "Threat Intelligence",
-      description: "Real-time CVE and indicator-of-compromise feeds correlated against your own infrastructure.",
+      description: "Open CVE and indicator-of-compromise feeds, refreshed every 6 hours, correlated against your own infrastructure.",
       features: ["Live CVE feed", "Known-bad IOC correlation", "Asset flagging"],
       path: "/threat-intelligence"
     },
     {
       icon: Database,
-      title: "Asset Discovery",
-      description: "Complete visibility across hybrid and multi-cloud environments with automated asset tracking.",
-      features: ["Auto-discovery", "Asset inventory", "Lifecycle management"],
+      title: "Asset Inventory & Threat Correlation",
+      description: "A tracked asset inventory, automatically checked against live threat-intelligence feeds.",
+      features: ["Asset inventory", "Automatic threat correlation", "Security case workflow"],
       path: "/asset-discovery"
     },
     {
       icon: Cloud,
-      title: "Cloud Security",
-      description: "Multi-cloud security posture management with configuration monitoring and compliance automation.",
-      features: ["Multi-cloud support", "CSPM", "DevSecOps integration"],
+      title: "Infrastructure Monitoring",
+      description: "Kubernetes-native, cloud-agnostic deployment, plus on-prem VMware/vCenter monitoring. No cloud lock-in.",
+      features: ["Kubernetes-native", "Cloud-agnostic", "On-prem VMware monitoring"],
       path: "/cloud-security"
     },
     {
@@ -59,10 +61,10 @@ const Services = () => {
             Platform Capabilities
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
-            Comprehensive Security Platform
+            Real-Time Infrastructure Security
           </h2>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            Integrated security solutions designed for modern enterprise infrastructure.
+            Integrated monitoring, threat intelligence, and compliance readiness for modern infrastructure.
             Protect, monitor, and respond with confidence.
           </p>
         </div>
